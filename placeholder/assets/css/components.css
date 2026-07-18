@@ -262,3 +262,12 @@ dialog p {
     color: var(--site-color-muted);
     letter-spacing: var(--site-tracking-sm);
 }
+
+.footer a {
+    color: var(--site-color-muted);
+    transition: color var(--site-transition);
+}
+
+.footer a:hover {
+    color: var(--site-color-fg);
+}
