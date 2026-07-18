@@ -4,19 +4,19 @@
 	reference these names, not literal values, so a rebrand is just editing this one block.
 	Replace the Google Fonts @import (or remove it) with whatever the client's fonts are.
 */
-@import url('https://fonts.googleapis.com/css2?family=Cardo&family=Outfit:wght@300;400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Outfit:wght@300;400&display=swap');
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
     /* Colors */
-    --site-color-accent: #4a90d9;
-    --site-color-bg:     #1a1a1a;
-    --site-color-fg:     #f0f0f0;
-    --site-color-dark:   #111111;
-    --site-color-muted:  #999999;
-    --site-color-white:  #ffffff;
-    --site-color-border: #333333;
+    --site-color-accent: #7a2331;
+    --site-color-bg:     #121013;
+    --site-color-fg:     #e8e3d9;
+    --site-color-dark:   #17140f;
+    --site-color-muted:  #8a8580;
+    --site-color-white:  #f7f3ee;
+    --site-color-border: #2a2622;
 
     /* Spacing */
     --site-space-xs:  0.5rem;
@@ -27,7 +27,7 @@
     --site-space-2xl: 3.5rem;
 
     /* Typography — families */
-    --site-font-serif: 'Cardo', serif;
+    --site-font-serif: 'Cormorant Garamond', serif;
     --site-font-sans:  'Outfit', sans-serif;
 
     /* Typography — sizes */

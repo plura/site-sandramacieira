@@ -1,6 +1,6 @@
 {
-    "name": "Site Name",
-    "short_name": "Site Name",
+    "name": "Sandra Macieira",
+    "short_name": "S. Macieira",
     "icons": [
         {
             "src": "/assets/favicons/favicon-192.png",
@@ -13,7 +13,7 @@
             "type": "image/png"
         }
     ],
-    "theme_color": "#1a1a1a",
-    "background_color": "#1a1a1a",
+    "theme_color": "#121013",
+    "background_color": "#121013",
     "display": "standalone"
 }

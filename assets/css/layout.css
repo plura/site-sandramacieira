@@ -28,6 +28,7 @@
 /* Minimal placeholder logo lockup — replace with the client's real logo mark/wordmark. */
 .site-logo__name {
     font-family: var(--site-font-serif);
+    font-style: italic;
     font-size: clamp(1.75rem, 5vw, 2.5rem);
     letter-spacing: var(--site-tracking-sm);
 }
