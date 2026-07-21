@@ -7,6 +7,11 @@ auto-reply, using MJML-authored HTML email templates. Phase 2 will be her
 full portfolio site (image galleries, work showcase), expected to live under
 a future `src/` folder alongside `placeholder/`.
 
+> Structural parity with [site-placeholder-starter](https://github.com/plura/site-placeholder-starter)
+> as of commit `f7876cd` (2026-07-21) — see that commit's message for exactly what was ported
+> (structural/quality fixes only; the starter's newer mailing-list and dark/light mode features
+> were deliberately not brought in here).
+
 ## Structure
 
 ```
