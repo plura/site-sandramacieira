@@ -1,4 +1,5 @@
 placeholder/app/config.php
 .vscode/sftp.json
+*.code-workspace
 node_modules/
 .DS_Store
