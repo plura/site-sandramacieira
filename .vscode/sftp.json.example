@@ -2,17 +2,21 @@
     {
         "name": "Sandra Macieira — Placeholder",
         "context": "placeholder",
-        "host": "your-host.example.com",
+        "host": "",
         "protocol": "ftp",
         "port": 21,
-        "username": "your-username",
-        "password": "your-password",
-        "remotePath": "/",
+        "username": "",
+        "password": "",
+        "remotePath": "/public_html/",
         "uploadOnSave": false,
         "useTempFile": false,
         "openSsh": false,
+        "secure": true,
+        "secureOptions": {
+            "rejectUnauthorized": false
+        },
         "syncOption": {
-            "delete": true
+            "delete": false
         },
         "ignore": [".gitkeep", ".git", ".gitignore", ".claude", ".vscode", "config.example.php", "*.code-workspace"]
     }
