@@ -26,16 +26,65 @@
 }
 
 /*
-    Animated logo intro (assets/components/intro-logo). Sized smaller than the component's own
-    standalone demo (clamp(280px, 74vmin, 560px)) — that demo is the lockup's only content in a
-    full-height hero, but here it shares .page with the divider, newsletter signup, and footer
-    stacked below it.
+    --smi-size must be a registered (typed) custom property to be CSS-transitionable at all —
+    plain custom properties don't tween, they just flip at 50% like any other discrete value.
+*/
+@property --smi-size {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 360px;
+}
+
+/*
+    Animated logo intro (assets/components/intro-logo), choreographed in two phases entirely
+    from out here — nothing in the component itself changes:
+
+    1. On load, .smi is alone at ~1.8x its resting size. The other .page children are
+       display:none, so .page's existing centering has nothing else to center around — no
+       explicit positioning needed to get "alone, centered".
+    2. Once assets/js/anim.js's SMIntro.init() resolves (letters finished), it adds
+       .intro-done to <body>. That single class flip is what drives both: .smi's --smi-size
+       transitions down to its resting size, and the other children transition from
+       display:none to visible (the display+@starting-style pair is the same discrete-property
+       transition technique already used for <dialog> in components.css).
+
+    The shrink relies on the component's own ResizeObserver (ties into its live-box
+    measurement, see its README) firing throughout the transition and re-running refresh() —
+    not just once at the end. Verify this still tracks the letters correctly if this component
+    is ever swapped for a different build.
 */
 .smi {
     --smi-size: clamp(200px, 40vmin, 360px);
+    transition: --smi-size 0.9s ease;
     /* Ring text follows the theme automatically; the skull.png mark itself is a fixed raster
        (dark ink for a light backdrop) and needs its own dark-theme handling below. */
     --smi-ink: var(--site-fg);
+}
+
+body:not(.intro-done) .smi {
+    --smi-size: clamp(380px, 78vmin, 640px);
+}
+
+.page > *:not(.smi) {
+    transition: opacity 0.9s ease, display 0.9s allow-discrete;
+}
+
+body:not(.intro-done) .page > *:not(.smi) {
+    display: none;
+    opacity: 0;
+}
+
+@starting-style {
+    body.intro-done .page > *:not(.smi) {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .smi,
+    .page > *:not(.smi) {
+        transition: none;
+    }
 }
 
 /* skull.png is dark ink drawn for a light backdrop — invert it so the mark reads against this

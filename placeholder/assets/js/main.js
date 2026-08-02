@@ -1,7 +1,7 @@
 import './modal.js';
 import './theme.js';
 import './newsletter.js';
-import './intro-logo.js';
+import './anim.js';
 
 const { lucide } = window;
 
