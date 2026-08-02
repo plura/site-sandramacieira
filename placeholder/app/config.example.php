@@ -19,4 +19,11 @@ return [
 
         'site_name'  => '',       // used in email subject lines, e.g. "Site Name — novo contacto do site"
     ],
+
+    // Only needed for the mailing-list signup (standalone form and/or the contact form's
+    // newsletter checkbox).
+    'mailchimp' => [
+        'api_key' => '', // includes the datacenter suffix, e.g. abc123def-us21
+        'list_id' => '', // Audience/List ID
+    ],
 ];

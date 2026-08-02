@@ -49,9 +49,11 @@ if (!empty($_POST['labels']) && is_string($_POST['labels'])) {
     }
 }
 
+// 'newsletter' is a control flag (see the optional opt-in block near the bottom of this
+// file), not content — excluded here so it never leaks into the email body as a field.
 $data = [];
 foreach ($_POST as $key => $value) {
-    if ($key === 'botcheck' || $key === 'labels' || !is_string($value)) {
+    if ($key === 'botcheck' || $key === 'labels' || $key === 'newsletter' || !is_string($value)) {
         continue;
     }
     $data[$key] = strip_tags(trim($value));
@@ -156,6 +158,17 @@ send_mail(
     $config['contact']['to_email'],
     $config['contact']['to_name']
 );
+
+// —— Newsletter opt-in checkbox ————————————————————————————————————————————
+// Only fires if the contact form's checkbox was checked. Best-effort: a Mailchimp failure
+// here doesn't fail the contact submission itself, since the emails already sent successfully.
+if (!empty($_POST['newsletter'])) {
+    require_once __DIR__ . '/lib/mailchimp.php';
+    $optin = mailchimp_subscribe($config, $data['email']);
+    if (!$optin['success']) {
+        error_log('Newsletter opt-in via contact form failed: ' . $optin['message']);
+    }
+}
 
 // —— Done ————————————————————————————————————————————————————————————————————
 echo json_encode(['success' => true]);

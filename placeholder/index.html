@@ -7,12 +7,31 @@
     <meta name="description" content="Sandra Macieira — ilustração com uma estética gótica e onírica. Em breve, o portefólio completo.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://sandramacieira.com/">
+    <meta name="theme-color" content="#121013">
+
+    <!--
+        Applies a stored light/dark override (see assets/js/theme.js) before first paint, so
+        there's no flash of the wrong theme. Deliberately does nothing when no override is
+        stored — the CSS's own @media (prefers-color-scheme) handles following the system
+        setting live in that case; this script only needs to step in when a manual choice
+        differs from it. Must stay a plain synchronous script (no defer/type=module).
+    -->
+    <script>
+        (function () {
+            var stored = localStorage.getItem('theme');
+            if (stored === 'light' || stored === 'dark') {
+                document.documentElement.setAttribute('data-theme', stored);
+            }
+            var theme = stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', theme === 'light' ? '#f2ede2' : '#121013');
+        })();
+    </script>
 
     <!-- Favicons — see README for the asset spec (sizes, formats) -->
     <link rel="icon" type="image/png" sizes="96x96" href="assets/favicons/favicon-96x96.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/favicons/apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <meta name="theme-color" content="#121013">
 
     <!-- Open Graph -->
     <meta property="og:type"        content="website">
@@ -65,6 +84,11 @@
 
 <canvas id="bg-canvas"></canvas>
 
+<button class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro">
+    <i data-lucide="sun" width="18" height="18" class="theme-toggle__icon theme-toggle__icon--sun"></i>
+    <i data-lucide="moon" width="18" height="18" class="theme-toggle__icon theme-toggle__icon--moon"></i>
+</button>
+
 <div class="page">
 
     <!--
@@ -86,6 +110,20 @@
     </div>
 
     <div class="divider" id="divider"></div>
+
+    <div class="newsletter">
+        <p class="newsletter__kicker">Fique a par das novidades</p>
+        <form id="newsletter-form" novalidate>
+            <div class="newsletter__row">
+                <label for="newsletter-email" class="sr-only">Email</label>
+                <input type="email" id="newsletter-email" name="email" placeholder="o.seu@email.com" required>
+                <button type="submit" class="newsletter__submit" aria-label="Subscrever">
+                    <i data-lucide="arrow-right" width="16" height="16"></i>
+                </button>
+            </div>
+            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+        </form>
+    </div>
 
     <footer class="footer">
         <div class="contact">
@@ -142,6 +180,10 @@
                 <label for="message">Mensagem (opcional)</label>
                 <textarea id="message" name="message" placeholder="Em que podemos ajudar?"></textarea>
             </div>
+            <label class="form-check">
+                <input type="checkbox" name="newsletter" value="1">
+                <span>Também quero receber novidades por email</span>
+            </label>
             <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
             <button type="submit" class="btn-submit">Enviar</button>
         </form>

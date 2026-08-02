@@ -1,4 +1,6 @@
 import './modal.js';
+import './theme.js';
+import './newsletter.js';
 
 const { lucide } = window;
 
