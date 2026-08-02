@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Sandra Macieira — logo intro
+   Static styling only. All motion lives in sm-intro.js (GSAP timeline).
+
+   Proportions measured from the original artwork:
+     baseline radius = 0.383 x size   cap height = 0.071 x size
+     skull mark      = 0.577 x size
+
+   Structure:
+     .smi > .smi__ring > .smi__slot (angle) > .smi__arm (radius) > .smi__glyph
+   Three nested transforms so GSAP can drive rotation, radius and the glyph
+   independently without fighting over a single `transform`.
+   ========================================================================== */
+
+.smi {
+  --smi-size: 520px;
+
+  /* Ring geometry, measured off the original artwork.
+     --smi-font-size  sized so the caps match (cap height = 0.0732 x size;
+                      Playfair renders caps at ~0.62em, hence 0.118)
+     --smi-arm-shift  nudges the line box so the CAP's centre — not the box's —
+                      sits on the ring path */
+  --smi-radius: calc(var(--smi-size) * 0.3761);
+  --smi-font-size: calc(var(--smi-size) * 0.118);
+  /* --- artwork placement: the three knobs you'll actually tweak ---------
+     scale   1 = artwork at the original logo's proportion (0.526 of lockup)
+     nudge-x positive moves the skull RIGHT, negative LEFT
+     nudge-y positive moves the skull DOWN,  negative UP
+     All are fractions of --smi-size, so they hold at every rendered size. */
+  --smi-mark-scale: 1;
+  --smi-mark-nudge-x: calc(var(--smi-size) * 0.02);
+  --smi-mark-nudge-y: calc(var(--smi-size) * 0.02);
+
+  --smi-mark-height: calc(var(--smi-size) * 0.526 * var(--smi-mark-scale));
+  --smi-mark-width: calc(var(--smi-mark-height) * 255 / 273);
+  --smi-dot-size: calc(var(--smi-size) * 0.0135);
+  --smi-arm-shift: calc(var(--smi-font-size) * -0.103);
+
+  /* the original's face is more condensed than Playfair's narrowest width,
+     so the glyphs get squeezed the rest of the way */
+  --smi-condense: 0.78;
+
+  --smi-ink: #14110f;
+  --smi-weight: 600;
+
+  position: relative;
+  width: var(--smi-size);
+  aspect-ratio: 1 / 1;
+  flex: none;
+  color: var(--smi-ink);
+  -webkit-font-smoothing: antialiased;
+  /* the ring is artwork, not copy — never let it highlight */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.smi__mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--smi-mark-width);
+  height: var(--smi-mark-height);
+  /* centred with margins, not a transform, so GSAP's scale tween owns the
+     transform property outright */
+  margin:
+    calc(var(--smi-mark-height) / -2 + var(--smi-mark-nudge-y)) 0 0
+    calc(var(--smi-mark-width) / -2 + var(--smi-mark-nudge-x));
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.smi__ring {
+  position: absolute;
+  inset: 0;
+}
+
+/* the geometry source — invisible, but it defines where every letter sits */
+.smi__path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.smi__path path { fill: none; stroke: none; }
+
+/* add .smi--debug to see the ring GSAP is following */
+.smi--debug .smi__path path { stroke: #d33; stroke-width: 1; }
+
+/* fallback placement — GSAP overwrites this inline once it takes over */
+.smi__slot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(var(--a));
+}
+
+.smi__arm {
+  display: block;
+  transform: translateY(calc(var(--smi-radius) * -1 + var(--smi-arm-shift)));
+}
+
+/* MotionPath places the slot on the path itself, so the arm only carries the
+   small correction that puts the cap's centre — not the line box's — on it */
+.smi--mp .smi__arm { transform: translateY(var(--smi-arm-shift)); }
+.smi--mp .smi__slot { left: 0; top: 0; }
+
+.smi__glyph {
+  display: block;
+}
+
+/* separate element so GSAP can animate .smi__glyph's transform freely */
+.smi__type {
+  display: block;
+  font-family: "Playfair", "Playfair Display", Georgia, serif;
+  font-variation-settings: "wdth" 87.5, "opsz" 1200;
+  font-weight: var(--smi-weight);
+  font-size: var(--smi-font-size);
+  line-height: 1;
+  white-space: pre;
+  transform: scaleX(var(--smi-condense));
+}
+
+.smi__dot .smi__type {
+  width: var(--smi-dot-size);
+  height: var(--smi-dot-size);
+  border-radius: 50%;
+  background: currentColor;
+  transform: none;
+}
+
+/* hidden until the timeline runs, so nothing flashes on load */
+.smi--armed .smi__glyph,
+.smi--armed .smi__mark { opacity: 0; }
+
+/* finished / no-JS / reduced-motion resting state */
+.smi--static .smi__glyph,
+.smi--static .smi__mark { opacity: 1; }

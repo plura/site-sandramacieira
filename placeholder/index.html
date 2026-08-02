@@ -77,6 +77,15 @@
     </script>
 
     <link rel="stylesheet" href="assets/css/base.css">
+
+    <!-- Intro-logo webfont (CDN) — only used by the .smi ring text, see assets/components/intro-logo.
+         Loaded before layout.css so layout.css's own .smi rules (theme-aware --smi-ink, sizing)
+         win on load order — same selector, same specificity, so whichever loads last wins. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair:opsz,wdth,wght@5..1200,87.5..112.5,300..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/components/intro-logo/sm-intro.css">
+
     <link rel="stylesheet" href="assets/css/layout.css">
     <link rel="stylesheet" href="assets/css/components.css">
 </head>
@@ -100,13 +109,9 @@
     <h1 class="sr-only">Sandra Macieira — Ilustradora</h1>
     <p class="sr-only">Ilustração com uma estética gótica e onírica. Em breve, o portefólio completo de Sandra Macieira.</p>
 
-    <!--
-        Logo placeholder — replace with the client's actual logo mark/wordmark and any
-        entrance animation (see assets/js/main.js for where bespoke animation modules hook in).
-    -->
-    <div class="site-logo">
-        <p class="site-logo__name">Sandra Macieira</p>
-        <p class="site-logo__tagline">Ilustradora</p>
+    <!-- Animated logo intro — options/API documented in intro-logo/README.md at the repo root -->
+    <div class="smi" data-sm-intro data-style="arc" data-replay-on-click="true">
+        <img class="smi__mark" src="assets/components/intro-logo/skull.png" alt="Sandra Macieira">
     </div>
 
     <div class="divider" id="divider"></div>
@@ -191,6 +196,10 @@
 </dialog>
 
 <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+
+<!-- Intro-logo animation engine (CDN) — must load before main.js, which reads window.gsap -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/MotionPathPlugin.min.js"></script>
 <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>

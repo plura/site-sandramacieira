@@ -25,19 +25,28 @@
     opacity: .6;
 }
 
-/* Minimal placeholder logo lockup — replace with the client's real logo mark/wordmark. */
-.site-logo__name {
-    font-family: var(--site-font-serif);
-    font-style: italic;
-    font-size: clamp(1.75rem, 5vw, 2.5rem);
-    letter-spacing: var(--site-tracking-sm);
+/*
+    Animated logo intro (assets/components/intro-logo). Sized smaller than the component's own
+    standalone demo (clamp(280px, 74vmin, 560px)) — that demo is the lockup's only content in a
+    full-height hero, but here it shares .page with the divider, newsletter signup, and footer
+    stacked below it.
+*/
+.smi {
+    --smi-size: clamp(200px, 40vmin, 360px);
+    /* Ring text follows the theme automatically; the skull.png mark itself is a fixed raster
+       (dark ink for a light backdrop) and needs its own dark-theme handling below. */
+    --smi-ink: var(--site-fg);
 }
 
-.site-logo__tagline {
-    font-family: var(--site-font-sans);
-    font-size: var(--site-text-xs);
-    letter-spacing: var(--site-tracking-lg);
-    text-transform: uppercase;
-    color: var(--site-muted);
-    margin-top: .5rem;
+/* skull.png is dark ink drawn for a light backdrop — invert it so the mark reads against this
+   site's dark-by-default background. Turned back off for the light theme, where the original
+   dark-on-light art is correct as-is. Mirrors the light/dark override pattern in base.css. */
+.smi__mark {
+    filter: invert(1);
 }
+
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme]) .smi__mark { filter: none; }
+}
+
+:root[data-theme="light"] .smi__mark { filter: none; }
