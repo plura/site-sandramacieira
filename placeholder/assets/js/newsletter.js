@@ -10,22 +10,32 @@ if (form) {
 
         submitBtn.disabled = true;
 
+        // Only ever show the server's own message or this one. A thrown error's text is not for
+        // visitors — a dropped connection surfaces the browser's "Failed to fetch".
+        const FALLBACK = 'Não foi possível subscrever. Tente novamente.';
+
+        const fail = (message) => {
+            submitBtn.disabled = false;
+            const errEl = form.querySelector('.form-error') || Object.assign(document.createElement('p'), { className: 'form-error' });
+            errEl.textContent = message;
+            if (!form.contains(errEl)) form.appendChild(errEl);
+        };
+
         try {
             const res  = await fetch('./app/subscribe.php', { method: 'POST', body: data });
-            const json = await res.json();
+            // Guarded so an HTML error page (a 500 from the host) falls through to FALLBACK
+            // rather than throwing on the parse.
+            const json = await res.json().catch(() => ({}));
 
             if (res.ok && json.success) {
                 form.querySelector('.newsletter__row').style.display = 'none';
                 const msg = Object.assign(document.createElement('p'), { className: 'form-success', textContent: json.message || 'Obrigado por subscrever.' });
                 form.appendChild(msg);
             } else {
-                throw new Error(json.message);
+                fail(json.message || FALLBACK);
             }
-        } catch (err) {
-            submitBtn.disabled = false;
-            const errEl = form.querySelector('.form-error') || Object.assign(document.createElement('p'), { className: 'form-error' });
-            errEl.textContent = err.message || 'Não foi possível subscrever. Tente novamente.';
-            if (!form.contains(errEl)) form.appendChild(errEl);
+        } catch {
+            fail(FALLBACK);
         }
     });
 }
