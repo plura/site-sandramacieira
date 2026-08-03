@@ -16,6 +16,16 @@
     padding: var(--site-space-2xl) var(--site-space-lg);
     text-align: center;
     gap: var(--site-space-xl);
+
+    /*
+        .smi is position:absolute (see below) and takes no space in this flex flow, so this
+        reserves its resting footprint up front via padding instead — the divider/newsletter/
+        footer stack below is correctly positioned from the very first frame, whether or not
+        .smi has finished its intro. Without this, revealing them later would reflow (and visibly
+        jump) the whole stack around the space .smi only just vacated.
+    */
+    --smi-resting-size: clamp(200px, 40vmin, 360px);
+    padding-top: calc(var(--site-space-2xl) + var(--smi-resting-size) + var(--site-space-xl));
 }
 
 .divider {
@@ -26,65 +36,39 @@
 }
 
 /*
-    --smi-size must be a registered (typed) custom property to be CSS-transitionable at all —
-    plain custom properties don't tween, they just flip at 50% like any other discrete value.
-*/
-@property --smi-size {
-    syntax: '<length>';
-    inherits: true;
-    initial-value: 360px;
-}
+    Animated logo intro (assets/components/intro-logo). Choreographed entirely from out here via
+    GSAP Flip (see assets/js/anim.js) — nothing in the component itself changes:
 
-/*
-    Animated logo intro (assets/components/intro-logo), choreographed in two phases entirely
-    from out here — nothing in the component itself changes:
-
-    1. On load, .smi is alone at ~1.8x its resting size. The other .page children are
-       display:none, so .page's existing centering has nothing else to center around — no
-       explicit positioning needed to get "alone, centered".
-    2. Once assets/js/anim.js's SMIntro.init() resolves (letters finished), it adds
-       .intro-done to <body>. That single class flip is what drives both: .smi's --smi-size
-       transitions down to its resting size, and the other children transition from
-       display:none to visible (the display+@starting-style pair is the same discrete-property
-       transition technique already used for <dialog> in components.css).
-
-    The shrink relies on the component's own ResizeObserver (ties into its live-box
-    measurement, see its README) firing throughout the transition and re-running refresh() —
-    not just once at the end. Verify this still tracks the letters correctly if this component
-    is ever swapped for a different build.
+    .smi is position:absolute at all times (see .page's reserved padding-top above) so its size
+    never affects anyone else's layout. It starts as .smi--intro — centered over the whole .page
+    box, ~1.8x its resting size — and plays its own letter-reveal at that size. Once that
+    finishes, anim.js captures the current (big) box with Flip.getState(), removes .smi--intro
+    (an instant, un-animated snap to the real resting size/position below), then Flip.from()
+    animates a transform from the captured big box over that already-correctly-laid-out resting
+    one. Flip only measures real rendered boxes — it doesn't compute or predict anything, so the
+    resting state has to be genuine CSS the browser has actually rendered by the time it's read.
 */
 .smi {
-    --smi-size: clamp(200px, 40vmin, 360px);
-    transition: --smi-size 0.9s ease;
+    position: absolute;
+    top: var(--site-space-2xl);
+    left: 50%;
+    transform: translateX(-50%);
+    --smi-size: var(--smi-resting-size);
     /* Ring text follows the theme automatically; the skull.png mark itself is a fixed raster
        (dark ink for a light backdrop) and needs its own dark-theme handling below. */
     --smi-ink: var(--site-fg);
 }
 
-body:not(.intro-done) .smi {
+.smi--intro {
+    top: 50%;
+    transform: translate(-50%, -50%);
     --smi-size: clamp(380px, 78vmin, 640px);
 }
 
+/* Space is already reserved for these (see .page's padding-top) — only visibility is gated,
+   so revealing them never reflows anything. anim.js fades them in once .smi settles. */
 .page > *:not(.smi) {
-    transition: opacity 0.9s ease, display 0.9s allow-discrete;
-}
-
-body:not(.intro-done) .page > *:not(.smi) {
-    display: none;
     opacity: 0;
-}
-
-@starting-style {
-    body.intro-done .page > *:not(.smi) {
-        opacity: 0;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .smi,
-    .page > *:not(.smi) {
-        transition: none;
-    }
 }
 
 /* skull.png is dark ink drawn for a light backdrop — invert it so the mark reads against this

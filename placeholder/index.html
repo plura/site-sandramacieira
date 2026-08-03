@@ -109,8 +109,12 @@
     <h1 class="sr-only">Sandra Macieira — Ilustradora</h1>
     <p class="sr-only">Ilustração com uma estética gótica e onírica. Em breve, o portefólio completo de Sandra Macieira.</p>
 
-    <!-- Animated logo intro — options/API documented in intro-logo/README.md at the repo root -->
-    <div class="smi" data-sm-intro data-style="arc" data-replay-on-click="true">
+    <!--
+        Animated logo intro — options/API documented in intro-logo/README.md at the repo root.
+        Starts with smi--intro (big, centered) present from the very first frame — assets/js/anim.js
+        removes it and Flip-animates to the resting position/size once the letters finish revealing.
+    -->
+    <div class="smi smi--intro" data-sm-intro data-style="arc" data-replay-on-click="true">
         <img class="smi__mark" src="assets/components/intro-logo/skull.png" alt="Sandra Macieira">
     </div>
 
@@ -200,6 +204,7 @@
 <!-- Intro-logo animation engine (CDN) — must load before main.js, which reads window.gsap -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/MotionPathPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
 <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>
