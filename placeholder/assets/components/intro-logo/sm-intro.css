@@ -38,7 +38,7 @@
 
   /* the original's face is more condensed than Playfair's narrowest width,
      so the glyphs get squeezed the rest of the way */
-  --smi-condense: 0.78;
+  --smi-condense: 0.66;
 
   --smi-ink: #14110f;
   --smi-weight: 600;

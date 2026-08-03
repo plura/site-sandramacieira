@@ -4,27 +4,27 @@ const { gsap, Flip } = window;
 gsap.registerPlugin(Flip);
 
 const smi = document.querySelector('.smi');
-const reveal = document.querySelectorAll('.page > *:not(.smi)');
+const smiRest = document.querySelector('.smi-rest');
+const reveal = document.querySelectorAll('.page > .divider, .page > .newsletter, .page > .footer');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const intro = SMIntro.init('.smi');
 
 intro.done.then(() => {
+    // Stays frozen for good after this — Flip.fit() leaves its transform on .smi permanently,
+    // and refresh() measures getBoundingClientRect() (which reflects that transform), so
+    // unfreezing here would make it mistake the visually-scaled-down size for a real resize and
+    // rebuild the ring a second time, inside an element still carrying the first scale-down.
+    intro.freeze();
+
     if (reduceMotion) {
-        smi.classList.remove('smi--intro');
-        intro.refresh();
+        Flip.fit(smi, smiRest, { scale: true });
         gsap.set(reveal, { opacity: 1 });
         return;
     }
 
-    const state = Flip.getState(smi);
-    smi.classList.remove('smi--intro');
-    // Force the component to re-measure/reposition its letters for the real resting box now,
-    // synchronously — its own ResizeObserver would get there too, but only on the next tick,
-    // which risks Flip's very first animated frame showing letters still placed for the old size.
-    intro.refresh();
-
-    Flip.from(state, {
+    Flip.fit(smi, smiRest, {
+        scale: true,
         duration: 0.9,
         ease: 'power2.inOut',
         onComplete: () => {

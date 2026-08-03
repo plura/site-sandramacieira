@@ -417,7 +417,25 @@ class Intro {
 
   /* Re-measure and rebuild, but only if the box actually changed size.
      Playback position is preserved so a mid-animation resize doesn't jump. */
+  /* Suspend all self-driven resizing. Used when an external animation (e.g. a
+     GSAP Flip transform) takes over the element's size: a rebuild racing that
+     transform shows one frame of mismatched ring radius. The observers stay
+     connected — refresh() simply no-ops — so there is no teardown to undo. */
+  freeze() {
+    this._frozen = true;
+    return this;
+  }
+
+  /* Resume, and re-measure once in case the box really did change while frozen
+     (a window resize mid-handoff, say). */
+  unfreeze() {
+    this._frozen = false;
+    this.refresh();
+    return this;
+  }
+
   refresh() {
+    if (this._frozen) return;
     if (!this.tl) return;
     const size = Math.round(this.el.getBoundingClientRect().width) || 520;
     if (size === this._size) return;

@@ -111,12 +111,15 @@
 
     <!--
         Animated logo intro — options/API documented in intro-logo/README.md at the repo root.
-        Starts with smi--intro (big, centered) present from the very first frame — assets/js/anim.js
-        removes it and Flip-animates to the resting position/size once the letters finish revealing.
+        .smi never actually resizes — it stays at its big/intro CSS size permanently. .smi-rest
+        is an empty, invisible marker sized/positioned at the real resting spot; assets/js/anim.js
+        freezes the component once the letters finish, then GSAP Flip.fit()s .smi onto .smi-rest's
+        box via a pure transform, so nothing inside the component ever has to re-measure itself.
     -->
-    <div class="smi smi--intro" data-sm-intro data-style="arc" data-replay-on-click="true">
+    <div class="smi" data-sm-intro data-style="arc" data-replay-on-click="true">
         <img class="smi__mark" src="assets/components/intro-logo/skull.png" alt="Sandra Macieira">
     </div>
+    <div class="smi-rest" aria-hidden="true"></div>
 
     <div class="divider" id="divider"></div>
 
