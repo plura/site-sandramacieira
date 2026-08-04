@@ -1,10 +1,19 @@
-const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+import { post } from './post.js';
+
+const FOCUSABLE ='a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const dialog   = document.getElementById('contact-dialog');
 const openBtn  = document.getElementById('open-modal');
 const closeBtn = document.getElementById('close-modal');
 const form     = document.getElementById('contact-form');
 const submitBtn = form.querySelector('[type="submit"]');
+
+// Copy comes from the markup, not a dictionary — each language is its own HTML file, so the
+// page already is its language and there is nothing for JS to resolve. The idle label is just
+// whatever the button ships with.
+const LABEL_SUBMIT     = submitBtn.textContent;
+const LABEL_SUBMITTING = submitBtn.dataset.submitting;
+const NETWORK_ERROR    = form.dataset.networkError;
 
 let opener = null;
 
@@ -41,7 +50,7 @@ function closeModal() {
 dialog.addEventListener('close', () => {
     form.reset();
     submitBtn.disabled = false;
-    submitBtn.textContent = 'Enviar';
+    submitBtn.textContent = LABEL_SUBMIT;
     form.querySelectorAll('.form-success, .form-error').forEach(el => el.remove());
     form.querySelectorAll('.form-group, .btn-submit').forEach(el => el.style.display = '');
 });
@@ -64,33 +73,36 @@ form.addEventListener('submit', async function (e) {
     //   const interest = form.querySelector('[name="interest"]');
     //   if (interest?.value) data.set('interest', interest.selectedOptions[0].text);
 
+    // Optional-field markers are stripped structurally, via .label-note, rather than by matching
+    // the marker's text — so translating the labels can't silently stop it working.
     const labels = {};
     form.querySelectorAll('[name]').forEach(field => {
         const label = form.querySelector(`label[for="${field.id}"]`);
-        if (label) labels[field.name] = label.textContent.replace(/\s*\(opcional\)\s*$/i, '').trim();
+        if (!label) return;
+        const clean = label.cloneNode(true);
+        clean.querySelector('.label-note')?.remove();
+        labels[field.name] = clean.textContent.trim();
     });
     data.set('labels', JSON.stringify(labels));
 
     submitBtn.disabled = true;
-    submitBtn.textContent = 'A enviar…';
+    submitBtn.textContent = LABEL_SUBMITTING;
 
-    try {
-        const res  = await fetch('./starter/app/submit.php', { method: 'POST', body: data });
-        const json = await res.json();
+    const { ok, message } = await post('submit.php', data);
 
-        if (res.ok && json.success) {
-            form.querySelectorAll('.form-group, .btn-submit').forEach(el => el.style.display = 'none');
-            const msg = Object.assign(document.createElement('p'), { className: 'form-success', textContent: 'Mensagem enviada. Entraremos em contacto em breve.' });
-            form.appendChild(msg);
-            setTimeout(closeModal, 2800);
-        } else {
-            throw new Error(json.message);
-        }
-    } catch {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Enviar';
-        const err = form.querySelector('.form-error') || Object.assign(document.createElement('p'), { className: 'form-error' });
-        err.textContent = 'Erro ao enviar. Tente novamente ou contacte-nos por email.';
-        if (!form.contains(err)) submitBtn.before(err);
+    if (ok) {
+        form.querySelectorAll('.form-group, .btn-submit').forEach(el => el.style.display = 'none');
+        const msg = Object.assign(document.createElement('p'), { className: 'form-success', textContent: message });
+        form.appendChild(msg);
+        setTimeout(closeModal, 2800);
+        return;
     }
+
+    // The server owns every message it can produce — validation, mail failure, success. The page
+    // supplies only NETWORK_ERROR, for when there was no response to read at all.
+    submitBtn.disabled = false;
+    submitBtn.textContent = LABEL_SUBMIT;
+    const err = form.querySelector('.form-error') || Object.assign(document.createElement('p'), { className: 'form-error' });
+    err.textContent = message || NETWORK_ERROR;
+    if (!form.contains(err)) submitBtn.before(err);
 });

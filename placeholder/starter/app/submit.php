@@ -5,17 +5,19 @@ date_default_timezone_set('Europe/Lisbon');
 
 header('Content-Type: application/json; charset=UTF-8');
 
+$strings = require __DIR__ . '/strings.php';
+
 // Only accept POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
-    echo json_encode(['success' => false, 'message' => 'Método não permitido.']);
+    echo json_encode(['success' => false, 'message' => $strings['method_not_allowed']]);
     exit;
 }
 
 // Config
 if (!file_exists(__DIR__ . '/config.php')) {
     http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Erro de configuração do servidor.']);
+    echo json_encode(['success' => false, 'message' => $strings['config_error']]);
     exit;
 }
 $config = require __DIR__ . '/config.php';
@@ -30,7 +32,8 @@ use PHPMailer\PHPMailer\Exception;
 
 // —— Honeypot ————————————————————————————————————————————————————————————————
 if (!empty($_POST['botcheck'])) {
-    echo json_encode(['success' => true]);
+    // Same response shape as a real success, so nothing signals that the honeypot fired.
+    echo json_encode(['success' => true, 'message' => $strings['sent']]);
     exit;
 }
 
@@ -49,11 +52,12 @@ if (!empty($_POST['labels']) && is_string($_POST['labels'])) {
     }
 }
 
-// 'newsletter' is a control flag (see the optional opt-in block near the bottom of this
-// file), not content — excluded here so it never leaks into the email body as a field.
+// 'newsletter' and 'lang' are control flags (see the optional opt-in block near the bottom of
+// this file, and starter/app/strings.php), not content — excluded here so they never leak into the
+// email body as fields. 'lang' is surfaced deliberately via %lang% instead, see below.
 $data = [];
 foreach ($_POST as $key => $value) {
-    if ($key === 'botcheck' || $key === 'labels' || $key === 'newsletter' || !is_string($value)) {
+    if ($key === 'botcheck' || $key === 'labels' || $key === 'newsletter' || $key === 'lang' || !is_string($value)) {
         continue;
     }
     $data[$key] = strip_tags(trim($value));
@@ -62,20 +66,32 @@ foreach ($_POST as $key => $value) {
 // —— Validate ————————————————————————————————————————————————————————————————
 if (empty($data['name']) || empty($data['email'])) {
     http_response_code(422);
-    echo json_encode(['success' => false, 'message' => 'Por favor preencha os campos obrigatórios.']);
+    echo json_encode(['success' => false, 'message' => $strings['required_fields']]);
     exit;
 }
 
 if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
     http_response_code(422);
-    echo json_encode(['success' => false, 'message' => 'Por favor introduza um endereço de email válido.']);
+    echo json_encode(['success' => false, 'message' => $strings['invalid_email']]);
     exit;
 }
 
 $data['email'] = filter_var($data['email'], FILTER_SANITIZE_EMAIL);
 
 // —— Build email body ———————————————————————————————————————————————————————
-function build_body(array $data, ?string $template_path, array $labels = []): string {
+/**
+ * Fills a mail template with the submitted data, falling back to a plain-text list when the
+ * template file is missing.
+ *
+ * @param array       $data          Submitted fields, keyed by input name.
+ * @param string|null $template_path Compiled template under starter/app/templates/, or null for text.
+ * @param array       $labels        Human-readable field names posted by the form, substituted
+ *                                   for %label_<field>%. Falls back to the field's own name.
+ * @param string      $lang_note     Pre-formatted language note substituted for %lang%, e.g.
+ *                                   " · PT". Empty on a single-language site, rendering nothing.
+ * @return string
+ */
+function build_body(array $data, ?string $template_path, array $labels = [], string $lang_note = ''): string {
     $template = $template_path ? @file_get_contents($template_path) : false;
 
     if ($template === false) {
@@ -89,11 +105,23 @@ function build_body(array $data, ?string $template_path, array $labels = []): st
         return implode("\n", $lines);
     }
 
-    $html = str_replace(['%year%', '%date%'], [date('Y'), date('d/m/Y H:i')], $template);
+    $pairs = [
+        '%year%' => date('Y'),
+        '%date%' => date('d/m/Y H:i'),
+        '%lang%' => $lang_note,
+    ];
+
     foreach ($data as $key => $value) {
-        $html = str_replace('%' . $key . '%', nl2br(htmlspecialchars($value, ENT_QUOTES, 'UTF-8')), $html);
+        // Field labels come from the form that was submitted, not from the template — which is
+        // what makes this handler field-agnostic, and incidentally puts them in the visitor's
+        // language. ucfirst() covers a direct POST that carried no labels at all (bots, curl).
+        $pairs['%label_' . $key . '%'] = htmlspecialchars($labels[$key] ?? ucfirst($key), ENT_QUOTES, 'UTF-8');
+        $pairs['%' . $key . '%']       = nl2br(htmlspecialchars($value, ENT_QUOTES, 'UTF-8'));
     }
-    return $html;
+
+    // strtr(), not str_replace(): it substitutes in a single pass, so a submitted value that
+    // happens to contain a %placeholder% can't be re-substituted by a later replacement.
+    return strtr($template, $pairs);
 }
 
 function send_mail(array $cfg, string $to_email, string $to_name, string $subject, string $body, bool $is_html, string $reply_email = '', string $reply_name = ''): bool {
@@ -128,13 +156,18 @@ function send_mail(array $cfg, string $to_email, string $to_name, string $subjec
 }
 
 // —— Notification to site owner ————————————————————————————————————————————
+// Appended to the notification's date line: the owner reads one language whatever version the
+// visitor used, so this is the only place they learn which language to reply in. Empty — and so
+// invisible — on a single-language site.
+$lang_note = $strings['_lang'] !== '' ? ' · ' . strtoupper($strings['_lang']) : '';
+
 $template = __DIR__ . '/templates/contact.html';
 $sent = send_mail(
     $config,
     $config['contact']['to_email'],
     $config['contact']['to_name'],
-    "{$config['contact']['site_name']} — novo contacto do site",
-    build_body($data, $template, $labels),
+    sprintf($strings['subject_notify'], $config['contact']['site_name']),
+    build_body($data, $template, $labels, $lang_note),
     file_exists($template),
     $data['email'],
     $data['name']
@@ -142,33 +175,47 @@ $sent = send_mail(
 
 if (!$sent) {
     http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Erro ao enviar. Por favor tente novamente ou contacte-nos por email.']);
+    echo json_encode(['success' => false, 'message' => $strings['send_error']]);
     exit;
 }
 
 // —— Auto-reply to submitter —————————————————————————————————————————————————
+// OPTIONAL (Tier 2): prefers a per-language reply template (contact-reply.pt.html) and falls
+// back to the default-language one. Unlike the notification above, this email goes to the
+// visitor, so it has to match the language they filled the form in — the notification goes to
+// the site owner, who has just the one language, and is deliberately left alone.
 $reply_template = __DIR__ . '/templates/contact-reply.html';
+if ($strings['_lang'] !== '') {
+    $localized = __DIR__ . "/templates/contact-reply.{$strings['_lang']}.html";
+    if (file_exists($localized)) {
+        $reply_template = $localized;
+    }
+}
+// /OPTIONAL
 send_mail(
     $config,
     $data['email'],
     $data['name'],
-    "{$config['contact']['site_name']} — recebemos o seu contacto",
+    sprintf($strings['subject_reply'], $config['contact']['site_name']),
     build_body($data, $reply_template, $labels),
     file_exists($reply_template),
     $config['contact']['to_email'],
     $config['contact']['to_name']
 );
 
-// —— Newsletter opt-in checkbox ————————————————————————————————————————————
-// Only fires if the contact form's checkbox was checked. Best-effort: a Mailchimp failure
-// here doesn't fail the contact submission itself, since the emails already sent successfully.
+// —— OPTIONAL: newsletter opt-in checkbox ————————————————————————————————————
+// Only fires if the contact form includes a `newsletter` checkbox (see index.html) and it
+// was checked. Best-effort: a Mailchimp failure here doesn't fail the contact submission
+// itself, since the notification/reply emails have already sent successfully by this point.
+// Safe to delete this block (and the checkbox in index.html) if this project has no
+// newsletter, or delete the newsletter feature's other pieces per the README.
 if (!empty($_POST['newsletter'])) {
     require_once __DIR__ . '/lib/mailchimp.php';
-    $optin = mailchimp_subscribe($config, $data['email']);
+    $optin = mailchimp_subscribe($config, $data['email'], $strings);
     if (!$optin['success']) {
         error_log('Newsletter opt-in via contact form failed: ' . $optin['message']);
     }
 }
 
 // —— Done ————————————————————————————————————————————————————————————————————
-echo json_encode(['success' => true]);
+echo json_encode(['success' => true, 'message' => $strings['sent']]);
