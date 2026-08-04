@@ -1,14 +1,22 @@
 <!DOCTYPE html>
 <!-- data-app-base: where the PHP endpoints sit relative to THIS page. Read by modal.js and
      newsletter.js, which are shared by every language version and so cannot hardcode a depth. -->
-<html lang="pt" data-app-base="starter/app/">
+<html lang="en" data-app-base="starter/app/">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sandra Macieira | Ilustradora</title>
-    <meta name="description" content="Sandra Macieira — ilustração com uma estética gótica e onírica. Em breve, o portefólio completo.">
+    <title>Sandra Macieira | Illustrator</title>
+    <meta name="description" content="Sandra Macieira — illustration with a gothic, dreamlike aesthetic. Full portfolio coming soon.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://sandramacieira.com/">
+
+    <!-- Language alternates — every version must list every version including itself; a
+         one-sided pairing is ignored outright. x-default names the version served to locales
+         matching none of the others (English, at the root). -->
+    <link rel="alternate" hreflang="en"        href="https://sandramacieira.com/">
+    <link rel="alternate" hreflang="pt"        href="https://sandramacieira.com/pt/">
+    <link rel="alternate" hreflang="x-default" href="https://sandramacieira.com/">
+
     <meta name="theme-color" content="#121013">
 
     <!--
@@ -39,9 +47,9 @@
     <meta property="og:type"        content="website">
     <meta property="og:url"         content="https://sandramacieira.com/">
     <meta property="og:site_name"   content="Sandra Macieira">
-    <meta property="og:title"       content="Sandra Macieira | Ilustradora">
-    <meta property="og:description" content="Ilustração com uma estética gótica e onírica. Em breve, o portefólio completo.">
-    <meta property="og:locale"      content="pt_PT">
+    <meta property="og:title"       content="Sandra Macieira | Illustrator">
+    <meta property="og:description" content="Illustration with a gothic, dreamlike aesthetic. Full portfolio coming soon.">
+    <meta property="og:locale"      content="en_GB">
     <meta property="og:image"       content="https://sandramacieira.com/starter/assets/images/og.png">
     <meta property="og:image:width"  content="1200">
     <meta property="og:image:height" content="630">
@@ -49,8 +57,8 @@
 
     <!-- Twitter / X -->
     <meta name="twitter:card"        content="summary_large_image">
-    <meta name="twitter:title"       content="Sandra Macieira | Ilustradora">
-    <meta name="twitter:description" content="Ilustração com uma estética gótica e onírica. Em breve, o portefólio completo.">
+    <meta name="twitter:title"       content="Sandra Macieira | Illustrator">
+    <meta name="twitter:description" content="Illustration with a gothic, dreamlike aesthetic. Full portfolio coming soon.">
     <meta name="twitter:image"       content="https://sandramacieira.com/starter/assets/images/og.png">
     <meta name="twitter:image:alt"   content="Sandra Macieira">
 
@@ -66,10 +74,10 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Sandra Macieira",
-        "jobTitle": "Ilustradora",
+        "jobTitle": "Illustrator",
         "url": "https://sandramacieira.com/",
         "image": "https://sandramacieira.com/starter/assets/images/og.png",
-        "description": "Ilustração com uma estética gótica e onírica. Em breve, o portefólio completo.",
+        "description": "Illustration with a gothic, dreamlike aesthetic. Full portfolio coming soon.",
         "telephone": "+351919412022",
         "email": "smmacieira@gmail.com",
         "sameAs": [
@@ -96,10 +104,18 @@
 
 <canvas id="bg-canvas"></canvas>
 
-<button class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro">
-    <i data-lucide="sun" width="18" height="18" class="theme-toggle__icon theme-toggle__icon--sun"></i>
-    <i data-lucide="moon" width="18" height="18" class="theme-toggle__icon theme-toggle__icon--moon"></i>
-</button>
+<!-- Fixed top-right rail. Both controls inside it are optional; the rail itself only needs
+     removing if neither survives. -->
+<div class="page-controls">
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme">
+        <i data-lucide="sun" width="18" height="18" class="theme-toggle__icon theme-toggle__icon--sun"></i>
+        <i data-lucide="moon" width="18" height="18" class="theme-toggle__icon theme-toggle__icon--moon"></i>
+    </button>
+
+    <!-- Points at the Portuguese version; a real link rather than a JS button, so crawlers
+         follow it, labelled with the language you get by clicking, not the one you're on. -->
+    <a class="lang-switch" href="pt/" hreflang="pt" lang="pt" aria-label="Ver em português">PT</a>
+</div>
 
 <div class="page">
 
@@ -109,8 +125,8 @@
         (and screen readers) still need real content to understand what the page is about.
         Keep this in sync with the meta description / JSON-LD above.
     -->
-    <h1 class="sr-only">Sandra Macieira — Ilustradora</h1>
-    <p class="sr-only">Ilustração com uma estética gótica e onírica. Em breve, o portefólio completo de Sandra Macieira.</p>
+    <h1 class="sr-only">Sandra Macieira — Illustrator</h1>
+    <p class="sr-only">Illustration with a gothic, dreamlike aesthetic. Full portfolio coming soon from Sandra Macieira.</p>
 
     <!--
         Animated logo intro — options/API documented in intro-logo/README.md at the repo root.
@@ -127,16 +143,16 @@
     <div class="divider" id="divider"></div>
 
     <div class="newsletter">
-        <p class="newsletter__kicker">Fique a par das novidades</p>
+        <p class="newsletter__kicker">Stay up to date</p>
         <!-- data-network-error: shown only when the request never completes (offline, server
              unreachable). Anything the server itself answers with is rendered from its own
              response, so this is the one string the JS needs that PHP can't supply. -->
         <form id="newsletter-form" novalidate
-              data-network-error="Não foi possível subscrever. Tente novamente.">
+              data-network-error="Could not subscribe. Please try again.">
             <div class="newsletter__row">
                 <label for="newsletter-email" class="sr-only">Email</label>
-                <input type="email" id="newsletter-email" name="email" placeholder="o.seu@email.com" required>
-                <button type="submit" class="newsletter__submit" aria-label="Subscrever">
+                <input type="email" id="newsletter-email" name="email" placeholder="your@email.com" required>
+                <button type="submit" class="newsletter__submit" aria-label="Subscribe">
                     <i data-lucide="arrow-right" width="16" height="16"></i>
                 </button>
             </div>
@@ -157,7 +173,7 @@
         </div>
 
         <div class="cta-wrap">
-            <button class="btn-cta" id="open-modal">Saber Mais</button>
+            <button class="btn-cta" id="open-modal">Learn More</button>
         </div>
 
         <div class="socials">
@@ -167,7 +183,7 @@
         </div>
 
         <div class="legal">
-            <p>&copy; 2026 Sandra Macieira. Todos os direitos reservados.</p>
+            <p>&copy; 2026 Sandra Macieira. All rights reserved.</p>
             <p class="footer-credit">powered by <a href="https://plura.pt" target="_blank" rel="noopener">Plura&trade;</a></p>
         </div>
     </footer>
@@ -177,37 +193,37 @@
 <!-- Modal -->
 <dialog id="contact-dialog" aria-labelledby="modal-title">
     <div class="dialog__inner">
-        <button class="modal-close" id="close-modal" aria-label="Fechar">
+        <button class="modal-close" id="close-modal" aria-label="Close">
             <i data-lucide="x" width="20" height="20"></i>
         </button>
-        <h2 id="modal-title">Fique a par</h2>
-        <p>Deixe os seus dados e entraremos em contacto assim que estivermos disponíveis.</p>
+        <h2 id="modal-title">Get in touch</h2>
+        <p>Leave your details and we'll be in touch as soon as we're up and running.</p>
         <form id="contact-form" novalidate
-              data-network-error="Erro ao enviar. Tente novamente ou contacte-nos por email.">
+              data-network-error="Could not send. Please try again, or email us.">
             <div class="form-group">
-                <label for="name">Nome</label>
-                <input type="text" id="name" name="name" placeholder="O seu nome" required>
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required>
             </div>
             <div class="form-group">
                 <label for="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="o.seu@email.com" required>
+                <input type="email" id="email" name="email" placeholder="your@email.com" required>
             </div>
             <div class="form-group">
                 <!-- The optional marker is a span, not text, so modal.js can strip it before
                      posting the label as a field name without matching on language. -->
-                <label for="phone">Telefone <span class="label-note">(opcional)</span></label>
+                <label for="phone">Phone <span class="label-note">(optional)</span></label>
                 <input type="tel" id="phone" name="phone" placeholder="+351 900 000 000">
             </div>
             <div class="form-group">
-                <label for="message">Mensagem <span class="label-note">(opcional)</span></label>
-                <textarea id="message" name="message" placeholder="Em que podemos ajudar?"></textarea>
+                <label for="message">Message <span class="label-note">(optional)</span></label>
+                <textarea id="message" name="message" placeholder="How can we help?"></textarea>
             </div>
             <label class="form-check">
                 <input type="checkbox" name="newsletter" value="1">
-                <span>Também quero receber novidades por email</span>
+                <span>I'd also like to receive news by email</span>
             </label>
             <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-            <button type="submit" class="btn-submit" data-submitting="A enviar…">Enviar</button>
+            <button type="submit" class="btn-submit" data-submitting="Sending…">Send</button>
         </form>
     </div>
 </dialog>

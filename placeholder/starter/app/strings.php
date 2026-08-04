@@ -66,7 +66,7 @@ $OVERRIDES = [
 // is not necessarily the site's. Applied last so a translation can never override it.
 // Its body counterpart is contact.mjml + _partials/_fields.mjml; see docs/language.md.
 $OWNER = [
-    'subject_notify' => '%s — new enquiry from the website',
+    'subject_notify' => '%s — novo contacto do site',
 ];
 
 // The form posts the language it was rendered in (see modal.js). Trimmed to a bare two-letter

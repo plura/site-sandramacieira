@@ -374,12 +374,21 @@ dialog p {
 
 .footer-credit a:hover { color: var(--site-fg); }
 
-/* ── Theme toggle ── */
-.theme-toggle {
+/* ── Page controls ──
+   Fixed top-right rail for the theme toggle and/or the language switch. Both are optional and
+   independently removable, so the rail and the shared circle styling live outside either one's
+   OPTIONAL block — positioning one relative to the other would leave the survivor misplaced
+   when the other is deleted. Remove this section only if both controls are gone. */
+.page-controls {
     position: fixed;
     top: var(--site-space-lg);
     right: var(--site-space-lg);
     z-index: 2;
+    display: flex;
+    gap: 8px;
+}
+
+:is(.theme-toggle, .lang-switch) {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -393,11 +402,12 @@ dialog p {
     transition: border-color var(--site-transition), color var(--site-transition);
 }
 
-.theme-toggle:hover {
+:is(.theme-toggle, .lang-switch):hover {
     border-color: var(--site-color-accent);
     color: var(--site-color-accent);
 }
 
+/* ── Theme toggle ── */
 .theme-toggle__icon--moon { display: none; }
 
 @media (prefers-color-scheme: light) {
@@ -407,3 +417,11 @@ dialog p {
 
 :root[data-theme="light"] .theme-toggle__icon--sun { display: none; }
 :root[data-theme="light"] .theme-toggle__icon--moon { display: block; }
+
+/* ── Language switch ── */
+.lang-switch {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+}
