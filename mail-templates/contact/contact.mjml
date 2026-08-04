@@ -14,7 +14,10 @@
 				<mj-text mj-class="heading" padding="0 0 20px">Novo contacto</mj-text>
 			</mj-column>
 			<mj-column width="30%">
-				<mj-text mj-class="date-text" padding="0 0 20px">%date%</mj-text>
+				<!-- %lang% is the language version the enquiry came from, pre-formatted by
+				     submit.php (" · PT" or similar) — the owner's only cue as to which language
+				     to reply in, since the notification itself is always in Portuguese. -->
+				<mj-text mj-class="date-text" padding="0 0 20px">%date%%lang%</mj-text>
 			</mj-column>
 		</mj-section>
 
