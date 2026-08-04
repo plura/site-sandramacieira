@@ -1,0 +1,26 @@
+#bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.page {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--site-space-2xl) var(--site-space-lg);
+    text-align: center;
+    gap: var(--site-space-xl);
+}
+
+.divider {
+    width: 80px;
+    height: 1px;
+    background: var(--site-border);
+    opacity: .6;
+}

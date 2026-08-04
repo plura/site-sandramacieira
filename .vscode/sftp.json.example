@@ -18,6 +18,6 @@
         "syncOption": {
             "delete": false
         },
-        "ignore": [".gitkeep", ".git", ".gitignore", ".claude", ".vscode", "config.example.php", "*.code-workspace"]
+        "ignore": [".gitkeep", ".git", ".gitignore", ".claude", ".vscode", "config.example.php", "*.code-workspace", "tools"]
     }
 ]

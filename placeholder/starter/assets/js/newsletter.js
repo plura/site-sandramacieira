@@ -22,7 +22,7 @@ if (form) {
         };
 
         try {
-            const res  = await fetch('./app/subscribe.php', { method: 'POST', body: data });
+            const res  = await fetch('./starter/app/subscribe.php', { method: 'POST', body: data });
             // Guarded so an HTML error page (a 500 from the host) falls through to FALLBACK
             // rather than throwing on the parse.
             const json = await res.json().catch(() => ({}));

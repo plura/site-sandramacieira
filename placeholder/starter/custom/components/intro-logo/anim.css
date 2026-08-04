@@ -1,44 +1,21 @@
-#bg-canvas {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-}
+/*
+    Choreography for the animated logo intro (sm-intro.js/css in this same folder), entirely
+    from out here via GSAP Flip (see starter/custom/js/anim.js) — nothing in the component itself
+    changes. Linked after the three starter stylesheets, so this can freely extend .page's own
+    rule (declared in ../../assets/css/layout.css) rather than editing it.
 
+    .smi is position:absolute (see below) and takes no space in .page's flex flow, so this
+    reserves its resting footprint up front via padding instead — the divider/newsletter/footer
+    stack below is correctly positioned from the very first frame, whether or not .smi has
+    finished its intro. Without this, revealing them later would reflow (and visibly jump) the
+    whole stack around the space .smi only just vacated.
+*/
 .page {
-    position: relative;
-    z-index: 1;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: var(--site-space-2xl) var(--site-space-lg);
-    text-align: center;
-    gap: var(--site-space-xl);
-
-    /*
-        .smi is position:absolute (see below) and takes no space in this flex flow, so this
-        reserves its resting footprint up front via padding instead — the divider/newsletter/
-        footer stack below is correctly positioned from the very first frame, whether or not
-        .smi has finished its intro. Without this, revealing them later would reflow (and visibly
-        jump) the whole stack around the space .smi only just vacated.
-    */
     --smi-resting-size: clamp(200px, 40vmin, 360px);
     padding-top: calc(var(--site-space-2xl) + var(--smi-resting-size) + var(--site-space-xl));
 }
 
-.divider {
-    width: 80px;
-    height: 1px;
-    background: var(--site-border);
-    opacity: .6;
-}
-
 /*
-    Animated logo intro (assets/components/intro-logo). Choreographed entirely from out here via
-    GSAP Flip (see assets/js/anim.js) — nothing in the component itself changes.
-
     .smi never actually resizes, ever — it stays permanently at this big/intro size (position:
     absolute, so it takes no space in .page's flow either way). .smi-rest is an empty marker
     sized/positioned at the real resting spot. Once the letter-reveal finishes, anim.js calls the
@@ -74,8 +51,8 @@
     pointer-events: none;
 }
 
-/* Space is already reserved for these (see .page's padding-top) — only visibility is gated,
-   so revealing them never reflows anything. anim.js fades them in once .smi settles. */
+/* Space is already reserved for these (see .page's padding-top above) — only visibility is
+   gated, so revealing them never reflows anything. anim.js fades them in once .smi settles. */
 .page > .divider,
 .page > .newsletter,
 .page > .footer {

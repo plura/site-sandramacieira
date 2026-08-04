@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#121013">
 
     <!--
-        Applies a stored light/dark override (see assets/js/theme.js) before first paint, so
+        Applies a stored light/dark override (see starter/assets/js/theme.js) before first paint, so
         there's no flash of the wrong theme. Deliberately does nothing when no override is
         stored — the CSS's own @media (prefers-color-scheme) handles following the system
         setting live in that case; this script only needs to step in when a manual choice
@@ -29,8 +29,8 @@
     </script>
 
     <!-- Favicons — see README for the asset spec (sizes, formats) -->
-    <link rel="icon" type="image/png" sizes="96x96" href="assets/favicons/favicon-96x96.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="starter/assets/favicons/favicon-96x96.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="starter/assets/favicons/apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
 
     <!-- Open Graph -->
@@ -40,7 +40,7 @@
     <meta property="og:title"       content="Sandra Macieira | Ilustradora">
     <meta property="og:description" content="Ilustração com uma estética gótica e onírica. Em breve, o portefólio completo.">
     <meta property="og:locale"      content="pt_PT">
-    <meta property="og:image"       content="https://sandramacieira.com/assets/images/og.png">
+    <meta property="og:image"       content="https://sandramacieira.com/starter/assets/images/og.png">
     <meta property="og:image:width"  content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt"    content="Sandra Macieira">
@@ -49,7 +49,7 @@
     <meta name="twitter:card"        content="summary_large_image">
     <meta name="twitter:title"       content="Sandra Macieira | Ilustradora">
     <meta name="twitter:description" content="Ilustração com uma estética gótica e onírica. Em breve, o portefólio completo.">
-    <meta name="twitter:image"       content="https://sandramacieira.com/assets/images/og.png">
+    <meta name="twitter:image"       content="https://sandramacieira.com/starter/assets/images/og.png">
     <meta name="twitter:image:alt"   content="Sandra Macieira">
 
     <!--
@@ -66,7 +66,7 @@
         "name": "Sandra Macieira",
         "jobTitle": "Ilustradora",
         "url": "https://sandramacieira.com/",
-        "image": "https://sandramacieira.com/assets/images/og.png",
+        "image": "https://sandramacieira.com/starter/assets/images/og.png",
         "description": "Ilustração com uma estética gótica e onírica. Em breve, o portefólio completo.",
         "telephone": "+351919412022",
         "email": "smmacieira@gmail.com",
@@ -76,18 +76,19 @@
     }
     </script>
 
-    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="starter/assets/css/base.css">
+    <link rel="stylesheet" href="starter/assets/css/layout.css">
+    <link rel="stylesheet" href="starter/assets/css/components.css">
 
-    <!-- Intro-logo webfont (CDN) — only used by the .smi ring text, see assets/components/intro-logo.
-         Loaded before layout.css so layout.css's own .smi rules (theme-aware --smi-ink, sizing)
-         win on load order — same selector, same specificity, so whichever loads last wins. -->
+    <!-- Intro-logo webfont (CDN) + component CSS — linked after the three starter stylesheets so
+         they can override them (see starter/custom/README.md's wiring convention), and anim.css
+         after sm-intro.css so its overrides (theme-aware --smi-ink, sizing) win on load order —
+         same selector, same specificity, so whichever loads last wins. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair:opsz,wdth,wght@5..1200,87.5..112.5,300..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/components/intro-logo/sm-intro.css">
-
-    <link rel="stylesheet" href="assets/css/layout.css">
-    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="starter/custom/components/intro-logo/sm-intro.css">
+    <link rel="stylesheet" href="starter/custom/components/intro-logo/anim.css">
 </head>
 <body>
 
@@ -112,12 +113,12 @@
     <!--
         Animated logo intro — options/API documented in intro-logo/README.md at the repo root.
         .smi never actually resizes — it stays at its big/intro CSS size permanently. .smi-rest
-        is an empty, invisible marker sized/positioned at the real resting spot; assets/js/anim.js
+        is an empty, invisible marker sized/positioned at the real resting spot; starter/custom/js/anim.js
         freezes the component once the letters finish, then GSAP Flip.fit()s .smi onto .smi-rest's
         box via a pure transform, so nothing inside the component ever has to re-measure itself.
     -->
     <div class="smi" data-sm-intro data-style="arc" data-replay-on-click="true">
-        <img class="smi__mark" src="assets/components/intro-logo/skull.png" alt="Sandra Macieira">
+        <img class="smi__mark" src="starter/custom/components/intro-logo/skull.png" alt="Sandra Macieira">
     </div>
     <div class="smi-rest" aria-hidden="true"></div>
 
@@ -155,7 +156,7 @@
 
         <div class="socials">
             <a href="https://www.instagram.com/sandra.macieira/" target="_blank" rel="noopener" aria-label="Instagram">
-                <span class="social-icon" style="mask-image: url('assets/icons/instagram.svg')"></span>
+                <span class="social-icon" style="mask-image: url('starter/assets/icons/instagram.svg')"></span>
             </a>
         </div>
 
@@ -208,6 +209,6 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/MotionPathPlugin.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
-<script type="module" src="assets/js/main.js"></script>
+<script type="module" src="starter/assets/js/main.js"></script>
 </body>
 </html>
