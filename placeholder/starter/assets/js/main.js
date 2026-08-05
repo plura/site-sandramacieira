@@ -1,12 +1,12 @@
 import './modal.js';
 import './theme.js';
 import './newsletter.js';
-import '../../custom/js/anim.js';
 
 const { lucide } = window;
 
 lucide.createIcons();
 
-// Project-specific entrance animations / canvas backgrounds (GSAP, particles, etc.)
-// are bespoke per client — add them as their own modules and wire them up here,
-// following the pattern of sibling sites built from this starter.
+// Project-specific entrance animations / canvas backgrounds (GSAP, particles, etc.) are
+// bespoke per client, kept out of starter/assets/ (see starter/custom/README.md) so a
+// starter update never has to distinguish this project's code from its own.
+import '../../custom/js/anim.js';
