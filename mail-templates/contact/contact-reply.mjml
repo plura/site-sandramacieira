@@ -1,7 +1,9 @@
 <mjml>
 <mj-head>
-	<mj-title>Thanks for getting in touch</mj-title>
-	<mj-preview>Thanks for getting in touch — Sandra Macieira</mj-preview>
+	<mj-title>Message received</mj-title>
+	<!-- Written from the visitor's side. Never reuse contact.mjml's preview here: that one is
+	     addressed to Sandra and would read oddly to the person who just wrote in. -->
+	<mj-preview>Thanks for getting in touch. Here is a copy of what you sent.</mj-preview>
 	<mj-include path="../_partials/_head.mjml" />
 </mj-head>
 <mj-body>
@@ -9,18 +11,28 @@
 
 		<mj-include path="../_partials/_header.mjml" />
 
-		<mj-section mj-class="body-card" css-class="body-card">
+		<!--
+			Differs from contact.mjml by exactly two things: this heading string, and the
+			intro-text block below it. Everything else, including the _fields.mjml include, is
+			identical, which is what guarantees this copy matches the notification.
+
+			Copy stays person-neutral, matching the starter's own convention.
+		-->
+		<mj-section mj-class="card-body" css-class="card-body" padding="34px 38px 28px">
 			<mj-column>
-				<mj-text mj-class="heading" align="center" padding="0 0 20px">Thanks for getting in touch</mj-text>
-				<mj-text mj-class="intro-text" align="center">Hi %name%, we've received your message. We'll take a look and get back to you shortly.</mj-text>
-				<mj-raw><tr><td class="message-quote">%message%</td></tr></mj-raw>
-				<mj-divider mj-class="field-divider" padding="20px 0 0" />
-				<mj-text mj-class="urgent-text">If it's urgent, you can reach us directly on <a href="tel:+351919412022" class="urgent-link">+351&zwnj; 919&zwnj; 412&zwnj; 022</a>.</mj-text>
-				<mj-button mj-class="cta-button" href="https://sandramacieira.com/">Visit the site</mj-button>
+				<mj-include path="_partials/_kicker.mjml" />
+				<mj-text mj-class="heading" padding="0">Message received</mj-text>
+				<mj-text mj-class="intro-text" padding="16px 0 0">
+					Thanks, <strong>%name%</strong>. You&rsquo;ll hear back soon. A copy of your
+					message follows.
+				</mj-text>
 			</mj-column>
 		</mj-section>
 
+		<mj-include path="_partials/_fields.mjml" />
+
 		<mj-include path="../_partials/_footer.mjml" />
+
 		<mj-include path="../_partials/_credit.mjml" />
 
 	</mj-wrapper>

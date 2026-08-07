@@ -1,17 +1,17 @@
 <!--
 	OPTIONAL (Tier 2): Portuguese auto-reply. A full copy of contact-reply.mjml — MJML has no
 	string-injection mechanism, so a translated template means a translated file. Structural
-	changes to contact-reply.mjml must be mirrored here; only the copy and the CTA href differ.
+	changes to contact-reply.mjml must be mirrored here; only the copy differs.
 
 	Only the reply is translated. contact.mjml (the notification) goes to Sandra, who reads
 	Portuguese regardless of which version the visitor used.
 
-	Compiles to starter/app/templates/contact-reply.pt.html — see the README for the command.
+	Compiles to placeholder/starter/app/templates/contact-reply.pt.html — see the README for the command.
 -->
 <mjml>
 <mj-head>
-	<mj-title>Obrigado pelo seu contacto</mj-title>
-	<mj-preview>Obrigado pelo seu contacto — Sandra Macieira</mj-preview>
+	<mj-title>Mensagem recebida</mj-title>
+	<mj-preview>Obrigado pelo contacto. Aqui fica uma c&oacute;pia do que enviou.</mj-preview>
 	<mj-include path="../_partials/_head.mjml" />
 </mj-head>
 <mj-body>
@@ -19,18 +19,23 @@
 
 		<mj-include path="../_partials/_header.mjml" />
 
-		<mj-section mj-class="body-card" css-class="body-card">
+		<mj-section mj-class="card-body" css-class="card-body" padding="34px 38px 28px">
 			<mj-column>
-				<mj-text mj-class="heading" align="center" padding="0 0 20px">Obrigado pelo seu contacto</mj-text>
-				<mj-text mj-class="intro-text" align="center">Olá %name%, recebemos a sua mensagem. Iremos analisá-la e entraremos em contacto consigo brevemente.</mj-text>
-				<mj-raw><tr><td class="message-quote">%message%</td></tr></mj-raw>
-				<mj-divider mj-class="field-divider" padding="20px 0 0" />
-				<mj-text mj-class="urgent-text">Se o assunto for urgente, pode contactar-nos diretamente através do <a href="tel:+351919412022" class="urgent-link">+351&zwnj; 919&zwnj; 412&zwnj; 022</a>.</mj-text>
-				<mj-button mj-class="cta-button" href="https://sandramacieira.com/pt/">Visitar o site</mj-button>
+				<mj-include path="_partials/_kicker.mjml" />
+				<mj-text mj-class="heading" padding="0">Mensagem recebida</mj-text>
+				<mj-text mj-class="intro-text" padding="16px 0 0">
+					Obrigado, <strong>%name%</strong>. Receber&aacute; resposta em breve. C&oacute;pia
+					da mensagem abaixo.
+				</mj-text>
 			</mj-column>
 		</mj-section>
 
+		<!-- Mesmo parcial usado em contact.mjml para a cópia do proprietário, para que o que o
+		     visitante vê aqui corresponda sempre exatamente ao que foi recebido. -->
+		<mj-include path="_partials/_fields.mjml" />
+
 		<mj-include path="../_partials/_footer.mjml" />
+
 		<mj-include path="../_partials/_credit.mjml" />
 
 	</mj-wrapper>
