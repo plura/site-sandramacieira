@@ -10,12 +10,12 @@ Personal site for Sandra Macieira, an illustrator. Two phases:
 ## Placeholder
 
 `placeholder/` is a customized [site-placeholder-starter](https://github.com/plura/site-placeholder-starter),
-ported at commit [`cb8b5dc`](https://github.com/plura/site-placeholder-starter/tree/cb8b5dc1a816f1f6c41d6f88cf81fb1cf854493d)
+ported at commit [`ee28411`](https://github.com/plura/site-placeholder-starter/tree/ee28411)
 (2026-08-07). It mirrors the starter's structure 1:1 — the starter's repo root
 is our `placeholder/`.
 
 **How any of it works — setup, the language mechanism, the mail-template build,
-MJML gotchas — is [documented in the starter](https://github.com/plura/site-placeholder-starter/tree/cb8b5dc1a816f1f6c41d6f88cf81fb1cf854493d#readme),
+MJML gotchas — is [documented in the starter](https://github.com/plura/site-placeholder-starter/tree/ee28411#readme),
 not repeated here.** Links are pinned to the ported commit, since branch names
 move once merged upstream. Only what this project does *differently* is below.
 
