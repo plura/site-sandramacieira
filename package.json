@@ -1,0 +1,8 @@
+{
+	"name": "site-sandramacieira",
+	"private": true,
+	"scripts": {
+		"build:mail": "node tools/build-mail.mjs",
+		"check:pages": "node placeholder/tools/check-pages.mjs"
+	}
+}
