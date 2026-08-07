@@ -222,6 +222,12 @@
                 <input type="checkbox" name="newsletter" value="1">
                 <span>I'd also like to receive news by email</span>
             </label>
+            <!-- Identifies this form in the notification email's kicker (%kicker% in
+                 contact.mjml/contact-reply.mjml, built by submit.php's build_kicker()). Value is
+                 in Sandra's language (Portuguese), not the visitor's — she reads one language
+                 regardless of which page the enquiry came from, same as contact.mjml's own
+                 chrome strings. Keep this identical in pt/index.html. -->
+            <input type="hidden" name="form_type" value="Formulário de contacto">
             <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
             <button type="submit" class="btn-submit" data-submitting="Sending…">Send</button>
         </form>
