@@ -39,8 +39,8 @@ move once merged upstream. Only what this project does *differently* is below.
   than left as empty tokens, which would render dead links. Sandra has none
   of the three.
 - **`_header.mjml` renders the logo image**, not the starter's text wordmark —
-  the swap its own comment describes, using `logo-mail.png`. This is an edit to
-  a starter-owned partial, so it needs merging by hand on the next port.
+  the swap its own comment describes. This is an edit to a starter-owned
+  partial, so it needs merging by hand on the next port.
 
 ### Day-to-day
 
