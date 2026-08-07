@@ -10,7 +10,7 @@ Personal site for Sandra Macieira, an illustrator. Two phases:
 ## Placeholder
 
 > `placeholder/` is a customized [site-placeholder-starter](https://github.com/plura/site-placeholder-starter),
-> ported at commit `d33fa29` (2026-08-07) — mirrors the starter's own
+> ported at commit `cb8b5dc` (2026-08-07) — mirrors the starter's own
 > structure 1:1 (its repo root ≡ our `placeholder/`); everything under
 > `placeholder/starter/app/` and `placeholder/starter/assets/` is upstream,
 > see its README for what each file does.

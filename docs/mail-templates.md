@@ -5,8 +5,8 @@ full list of MJML gotchas (mj-class vs css-class, the mj-wrapper nesting limit, 
 comment/token-collision trap, and the rest) are generic to the starter, not project-specific —
 see them there rather than duplicated here:
 
-- [README.md § Mail templates](https://github.com/plura/site-placeholder-starter/blob/d33fa2976379b4298e3d6f402106edd5cfd196ae/README.md#mail-templates)
-- [docs/mail-templates.md](https://github.com/plura/site-placeholder-starter/blob/d33fa2976379b4298e3d6f402106edd5cfd196ae/docs/mail-templates.md)
+- [README.md § Mail templates](https://github.com/plura/site-placeholder-starter/blob/cb8b5dc1a816f1f6c41d6f88cf81fb1cf854493d/README.md#mail-templates)
+- [docs/mail-templates.md](https://github.com/plura/site-placeholder-starter/blob/cb8b5dc1a816f1f6c41d6f88cf81fb1cf854493d/docs/mail-templates.md)
 
 (Linked to the exact commit this project last synced from — see the provenance note at the top
 of the root [README](../README.md) — since branch names move once merged upstream.)
