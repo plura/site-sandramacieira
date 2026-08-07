@@ -9,34 +9,44 @@ Personal site for Sandra Macieira, an illustrator. Two phases:
 
 ## Placeholder
 
-> `placeholder/` is a customized [site-placeholder-starter](https://github.com/plura/site-placeholder-starter),
-> ported at commit `cb8b5dc` (2026-08-07) — mirrors the starter's own
-> structure 1:1 (its repo root ≡ our `placeholder/`); everything under
-> `placeholder/starter/app/` and `placeholder/starter/assets/` is upstream,
-> see its README for what each file does.
+`placeholder/` is a customized [site-placeholder-starter](https://github.com/plura/site-placeholder-starter),
+ported at commit [`cb8b5dc`](https://github.com/plura/site-placeholder-starter/tree/cb8b5dc1a816f1f6c41d6f88cf81fb1cf854493d)
+(2026-08-07). It mirrors the starter's structure 1:1 — the starter's repo root
+is our `placeholder/`.
 
-### What diverges from the starter
+**How any of it works — setup, the language mechanism, the mail-template build,
+MJML gotchas — is [documented in the starter](https://github.com/plura/site-placeholder-starter/tree/cb8b5dc1a816f1f6c41d6f88cf81fb1cf854493d#readme),
+not repeated here.** Links are pinned to the ported commit, since branch names
+move once merged upstream. Only what this project does *differently* is below.
 
-- **`placeholder/starter/custom/`** — the intro-logo animation. Never the starter's.
-- **Language: English at `/`, Portuguese at `/pt/`, Tier 2 active** (starter
-  ships it inactive). Owner (Sandra) reads Portuguese; site language is
-  English — see [docs/language.md](docs/language.md).
-- **`mail-templates/tokens.json` is committed, not gitignored** like the
-  starter's own convention — nothing in it is secret. See
-  [docs/mail-templates.md](docs/mail-templates.md).
-- **`tokens.json`'s `BRAND_ACCENT`/`BRAND_DARK`** — derived from the site's
-  own oxblood accent, not the starter's default slate blue.
+### Divergences
 
-### Setup
+- **`starter/custom/`** — the intro-logo animation, wired up from `main.js`.
+  This project's own code; never diff it against the starter.
+- **Language** — site is English at `/`, Portuguese at `/pt/`, with the
+  starter's Tier 2 *active* (it ships inactive). Owner language is Portuguese,
+  since Sandra reads it whichever page an enquiry came from — the reverse of
+  the starter's shipped default, so check which axis its examples mean before
+  following them. The Portuguese pieces: `$OWNER['subject_notify']` in
+  `strings.php`, `contact.mjml`'s chrome, and the `form_type` value in both pages.
+- **`mail-templates/tokens.json` is committed**, not gitignored as the starter
+  does it. The starter gitignores it because it's a reusable template that
+  shouldn't carry client data — moot inside the actual project repo, where
+  nothing in the file is secret.
+- **`BRAND_ACCENT`/`BRAND_DARK`** are derived from the site's own oxblood
+  accent (`--site-color-accent` in `base.css`), not the starter's slate blue.
+- **`_footer.mjml` has no Facebook/LinkedIn/address block** — deleted rather
+  than left as empty tokens, which would render dead links. Sandra has none
+  of the three.
 
-- **SFTP**: copy `.vscode/sftp.json.example` → `.vscode/sftp.json`, fill in
-  credentials. `placeholder/mail-templates/`, `placeholder/tools/`,
-  `placeholder/package.json` are in its ignore list — dev-only.
-- **Form**: copy `placeholder/starter/app/config.example.php` →
-  `placeholder/starter/app/config.php`, fill in SMTP (and Mailchimp, if
-  kept). Gitignored.
-- **Mail templates**: `npm run build:mail` (from `placeholder/`) after any
-  `mail-templates/` edit.
-- **Language pages**: `npm run check:pages` (from `placeholder/`) after
-  editing `index.html` or `pt/index.html` — full copies of each other,
-  nothing else enforces they stay in step.
+### Day-to-day
+
+Both run from `placeholder/`:
+
+- `npm run build:mail` — after any `mail-templates/` edit.
+- `npm run check:pages` — after editing `index.html` or `pt/index.html`;
+  they're copies of each other and nothing else keeps them in step.
+
+Uncommitted local files, both gitignored: `.vscode/sftp.json` (from
+`.vscode/sftp.json.example`) and `placeholder/starter/app/config.php` (from
+`config.example.php` — SMTP, and Mailchimp if kept).
