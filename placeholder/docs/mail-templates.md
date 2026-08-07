@@ -18,11 +18,6 @@ of the root [README](../README.md) — since branch names move once merged upstr
   that shouldn't carry real client data. That reasoning doesn't hold once you're inside the
   actual project repo: nothing in Sandra's `tokens.json` is secret — her email, phone, and brand
   colors are already committed elsewhere in this repo (`index.html`, `base.css`).
-- **`tools/build-mail.mjs` lives at the repo root**, not `placeholder/tools/`, and its `OUT`
-  constant points at `placeholder/starter/app/templates/` instead of `starter/app/templates/`.
-  This repo nests the deployable site under `placeholder/` — the starter's own repo root is the
-  equivalent of our `placeholder/` — so the script needs to see both `mail-templates/` (repo
-  root) and the compiled output (inside `placeholder/`), which puts it outside either boundary.
 - **`BRAND_ACCENT`/`BRAND_DARK` are derived from the site's own oxblood accent**
   (`--site-color-accent` in `base.css`), not the starter's generic slate-blue default — see the
   commit message for the exact derivation and the contrast numbers checked against

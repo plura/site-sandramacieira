@@ -1,33 +1,27 @@
 #!/usr/bin/env node
 /**
  * Replaces every {{TOKEN}} in mail-templates/, compiles the three contact templates with MJML,
- * and runs build-guard.js against the result.
+ * and runs build-guard.js against the result — the full pipeline documented under "Compiling
+ * the MJML" in the README, as one command instead of four.
  *
  *     npm run build:mail
  *     npm run build:mail -- --watch
  *
- * Adapted from the starter's own tools/build-mail.mjs for one structural difference: this repo
- * nests the deployable site under placeholder/ (the starter's own repo root is the equivalent of
- * our placeholder/), so this script lives at the repo root — where it can see both mail-templates/
- * (also repo root) and placeholder/starter/app/templates/ (the compile output) — rather than
- * inside placeholder/tools/ alongside check-pages.mjs, which is scoped entirely to placeholder/'s
- * own two pages and has no reason to reach outside it. Only OUT below reflects that; everything
- * else is unchanged from the starter.
- *
  * Token values come from mail-templates/tokens.json if present, otherwise from
- * mail-templates/tokens.example.json (the starter's own generic placeholder values). Unlike
- * config.php, tokens.json is committed here rather than gitignored — it holds Sandra's public
- * contact info and brand colors, already committed elsewhere in this repo (index.html, base.css),
- * not a secret the way SMTP credentials are.
+ * mail-templates/tokens.example.json (the starter's own generic placeholder values — same ones
+ * _header.mjml/_footer.mjml/_credit.mjml hardcoded before tokenization). Real per-project values
+ * go in tokens.json, gitignored like config.php: copy tokens.example.json to tokens.json and
+ * fill it in, same pattern as config.example.php -> config.php.
  *
  * mail-templates/ itself is never written to — tokens are replaced in a throwaway temp copy, so
- * the sources stay pristine and a future starter update (copying mail-templates/ wholesale) stays
- * a clean diff rather than a diff-and-merge exercise against hand-edited values.
+ * the sources stay pristine and every fork recompiles from its own tokens.json rather than
+ * accumulating hand-edits in place, which is what would make future starter updates (copying
+ * mail-templates/ wholesale into an already-customized fork) turn into a diff-and-merge exercise.
  *
  * There is no way to preview mail-templates/*.mjml directly, in a browser or in the VS Code MJML
  * extension — the source deliberately has no color/font values, only tokens, so it has nothing
- * to render correctly. The compiled placeholder/starter/app/templates/*.html this script produces
- * is the real test point; open one of those files directly in a browser. --watch rebuilds on every
+ * to render correctly. The compiled starter/app/templates/*.html this script produces is the
+ * real test point; open one of those files directly in a browser. --watch rebuilds on every
  * mail-templates/ change so that file can just be left open with a browser auto-refresh
  * extension (e.g. VS Code's Live Preview) pointed at it.
  */
@@ -40,7 +34,7 @@ import { spawnSync } from 'node:child_process';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = resolve(ROOT, 'mail-templates');
-const OUT = resolve(ROOT, 'placeholder/starter/app/templates');
+const OUT = resolve(ROOT, 'starter/app/templates');
 
 const TEMPLATES = [
 	{ src: 'contact/contact.mjml', out: 'contact.html' },
@@ -58,7 +52,10 @@ async function exists(path) {
 
 /**
  * Derives CLIENT_PHONE_RAW from CLIENT_PHONE — strips everything but digits and a leading + —
- * rather than reading it from tokens.json, so there's one source of truth for the phone number.
+ * rather than reading it from tokens.json, so there's one source of truth for the phone number,
+ * not two that can drift out of sync (someone updates the display format and forgets the tel:
+ * href, or types the digits-only form wrong the second time). See CLIENT_PHONE_RAW's own note
+ * in _tokens.json.
  *
  * @param {Record<string, string>} values
  * @returns {Record<string, string>}
@@ -113,11 +110,15 @@ async function build() {
 			if (!(await exists(srcPath))) continue; // Tier 2 removed — skip, don't fail.
 
 			// Shells out to the mjml CLI via npx rather than importing the mjml package as a
-			// library, so there's nothing to `npm install`: npx resolves/caches mjml on demand.
+			// library — same as this project's original compile commands, so there's nothing to
+			// `npm install`: npx resolves/caches mjml on first use like it always did.
 			//
 			// shell:true is required on Windows: npx resolves to npx.cmd, a batch launcher that
-			// Node can only invoke through a shell. Every argument below is either a fixed literal
-			// or a path this script generated itself (mkdtemp/path.join) — never user input.
+			// Node can only invoke through a shell, not as a direct child process (confirmed —
+			// spawnSync('npx.cmd', ...) without it fails EINVAL here). Node warns that shell:true
+			// stops argv from being escaped, but every argument below is either a fixed literal
+			// or a path this script generated itself (mkdtemp/path.join) — never user input —
+			// so there's nothing here for that warning to actually protect against.
 			const result = spawnSync('npx', [
 				'--yes', 'mjml', srcPath,
 				'-o', join(OUT, out),
@@ -153,8 +154,10 @@ if (!watchMode) {
 }
 
 await build();
-console.log(`\nWatching ${SRC} for changes — open placeholder/starter/app/templates/contact.html (or contact-reply.html) in a browser to preview. Ctrl+C to stop.`);
+console.log(`\nWatching ${SRC} for changes — open starter/app/templates/contact.html (or contact-reply.html) in a browser to preview. Ctrl+C to stop.`);
 
+// recursive:true is supported on Windows/macOS and modern Linux kernels; a burst of saves (an
+// editor's own temp-file dance) is debounced into one rebuild rather than one per fs event.
 let pending = null;
 watch(SRC, { recursive: true }, () => {
 	clearTimeout(pending);
