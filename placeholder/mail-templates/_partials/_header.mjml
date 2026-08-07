@@ -1,11 +1,7 @@
 <!--
-	Text-based placeholder header — works with zero image assets. Once the client has a logo PNG
-	ready (must be publicly hosted, e.g. starter/assets/images/mail/logo.png — never under
-	starter/app/templates/, which is .htaccess-locked and unreachable by email clients), swap the
-	mj-text below for an mj-image using mj-class="logo-image" css-class="logo-fallback", src set
-	to the logo token, alt to the name token, href to the url token (see _tokens.json for exact
-	names — not spelled out literally here: that token is otherwise unused while this file ships
-	text-first, and build-guard.js would flag its own documentation as an unreplaced token).
+	Image header, swapped from the starter's text wordmark per the recipe in that file's own
+	comment. logo-fallback styles the alt text so it still reads as a wordmark when images are
+	blocked, which is the common case in a notification client.
 
 	Shared byte-for-byte across contact.mjml and both contact-reply(.pt).mjml, so the href always
 	points at the site root regardless of which language template sends it — not the visitor's
@@ -14,6 +10,6 @@
 -->
 <mj-section mj-class="header-pad">
 	<mj-column>
-		<mj-text mj-class="wordmark" padding="0 0 24px"><a href="{{CLIENT_URL}}" class="header-link">{{CLIENT_NAME}}</a></mj-text>
+		<mj-image mj-class="logo-image" css-class="logo-fallback" src="{{CLIENT_LOGO_URL}}" alt="{{CLIENT_NAME}}" href="{{CLIENT_URL}}" />
 	</mj-column>
 </mj-section>
