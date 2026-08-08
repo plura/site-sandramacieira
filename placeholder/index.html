@@ -218,10 +218,12 @@
                 <label for="message">Message <span class="label-note">(optional)</span></label>
                 <textarea id="message" name="message" placeholder="How can we help?"></textarea>
             </div>
-            <label class="form-check">
-                <input type="checkbox" name="newsletter" value="1">
-                <span>I'd also like to receive news by email</span>
-            </label>
+            <div class="form-group">
+                <label class="form-check">
+                    <input type="checkbox" name="newsletter" value="1">
+                    <span>I'd also like to receive news by email</span>
+                </label>
+            </div>
             <!-- Identifies this form in the notification email's kicker (%kicker% in
                  contact.mjml/contact-reply.mjml, built by submit.php's build_kicker()). Value is
                  in Sandra's language (Portuguese), not the visitor's — she reads one language
