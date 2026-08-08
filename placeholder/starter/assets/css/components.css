@@ -201,8 +201,10 @@ dialog p {
 
 .form-group textarea { resize: none; min-height: 120px; }
 
-/* Carries .form-group alongside this in the markup, for the shared row spacing — so this only
-   describes the checkbox-and-label layout, and the opt-in hides with every other field. */
+/* A sibling of .form-group, not a child of one. .form-group isn't just row spacing — it styles
+   its label as a block caption and its input as a full-width underlined field, both of which are
+   wrong for a checkbox sitting beside its text. It carries the same margin-bottom so the rows
+   still line up, and .is-sent lists it explicitly for that reason. */
 .form-check {
     display: flex;
     align-items: center;
@@ -210,6 +212,7 @@ dialog p {
     font-size: var(--site-text-sm);
     color: var(--site-surface-muted);
     cursor: pointer;
+    margin-bottom: 1.1rem;
 }
 
 .form-check input[type="checkbox"] {
@@ -218,6 +221,16 @@ dialog p {
     margin: 0;
     accent-color: var(--site-surface-fg);
     cursor: pointer;
+}
+
+/* Slightly smaller once there's a pointer rather than a thumb — 16px reads heavy next to the
+   label at desktop sizes, but is the smaller of the two on a touch screen. The only width
+   breakpoint in the site CSS; everything else here is fluid. */
+@media (min-width: 480px) {
+    .form-check input[type="checkbox"] {
+        width: 14px;
+        height: 14px;
+    }
 }
 
 /* Select arrow is a data-URI SVG — can't reference CSS custom properties, so light/dark
@@ -254,7 +267,7 @@ dialog p {
 /* ── Form feedback ── */
 /* Set on the <form> once a submission succeeds, so what disappears is declared here rather than
    listed in a JS selector — and undone by removing one class, with no inline styles to restore. */
-.is-sent :is(.form-group, .btn-submit),
+.is-sent :is(.form-group, .form-check, .btn-submit),
 .is-sent .newsletter__row {
     display: none;
 }
@@ -386,22 +399,27 @@ dialog p {
    Fixed top-right rail for the theme toggle and/or the language switch. Both are optional and
    independently removable, so the rail and the shared circle styling live outside either one's
    OPTIONAL block — positioning one relative to the other would leave the survivor misplaced
-   when the other is deleted. Remove this section only if both controls are gone. */
+   when the other is deleted. Remove this section only if both controls are gone.
+
+   Anything in the rail carries .page-control for the circle, plus its own class for whatever
+   it puts inside. Listing the control classes in a shared selector instead would mean a new
+   control — including one added from starter/custom/ — rendering unstyled until someone
+   remembered to extend it. */
 .page-controls {
     position: fixed;
-    top: var(--site-space-lg);
-    right: var(--site-space-lg);
+    top: var(--site-space-sm);
+    right: var(--site-space-sm);
     z-index: 2;
     display: flex;
-    gap: 8px;
+    gap: 6px;
 }
 
-:is(.theme-toggle, .lang-switch) {
+.page-control {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
     background: none;
     border: 1px solid var(--site-border);
     border-radius: 50%;
@@ -410,9 +428,24 @@ dialog p {
     transition: border-color var(--site-transition), color var(--site-transition);
 }
 
-:is(.theme-toggle, .lang-switch):hover {
+.page-control:hover {
     border-color: var(--site-color-accent);
     color: var(--site-color-accent);
+}
+
+/* Roomier once there's screen to spare. Mobile keeps the tighter values as the base, so the
+   rail stays out of the way of a page that's mostly one centred column. */
+@media (min-width: 480px) {
+    .page-controls {
+        top: var(--site-space-lg);
+        right: var(--site-space-lg);
+        gap: 8px;
+    }
+
+    .page-control {
+        width: 36px;
+        height: 36px;
+    }
 }
 
 /* ── Theme toggle ── */
