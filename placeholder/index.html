@@ -38,7 +38,11 @@
         })();
     </script>
 
-    <!-- Favicons — see README for the asset spec (sizes, formats) -->
+    <!-- Favicons — see README for the asset spec (sizes, formats).
+         The .ico is declared rather than left to the browser's implicit /favicon.ico probe:
+         once any rel="icon" is declared, that probe never happens, so the 16/32/48 drawn for
+         small sizes would go unused and the 96px PNG would be downscaled in their place. -->
+    <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" type="image/png" sizes="96x96" href="starter/assets/favicons/favicon-96x96.png">
     <link rel="apple-touch-icon" sizes="180x180" href="starter/assets/favicons/apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
