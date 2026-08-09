@@ -6,17 +6,16 @@
 	Only the reply is translated. contact.mjml (the notification) goes to Sandra, who reads
 	Portuguese regardless of which version the visitor used.
 
-	Opens with "Obrigada", where the starter opens on the vocative alone. That word agrees with
-	the sender, not the reader, and the starter drops it because it can't know the client's
-	gender — here it's Sandra's own reply, so the feminine is simply correct. Deliberate
-	divergence: don't "fix" it back to the starter's neutral wording.
+	Where the English opens with a thanks, this opens with the name alone: "Obrigado" agrees with
+	the sender rather than the reader, and "Obrigado/a" reads as a form rather than as copy. See
+	"Copy conventions" in the starter's docs/language.md.
 
 	Compiles to placeholder/starter/app/templates/contact-reply.pt.html — see the README for the command.
 -->
 <mjml>
 <mj-head>
 	<mj-title>Mensagem recebida</mj-title>
-	<mj-preview>Obrigada pelo contacto. Aqui fica uma c&oacute;pia do que enviou.</mj-preview>
+	<mj-preview>Aqui fica uma c&oacute;pia do que enviou. Receber&aacute; resposta em breve.</mj-preview>
 	<mj-include path="../_partials/_head.mjml" />
 </mj-head>
 <mj-body>
@@ -29,7 +28,7 @@
 				<mj-include path="_partials/_kicker.mjml" />
 				<mj-text mj-class="heading" padding="0">Mensagem recebida</mj-text>
 				<mj-text mj-class="intro-text" padding="16px 0 0">
-					Obrigada, <strong>%name%</strong>. Receber&aacute; resposta em breve. C&oacute;pia
+					Ol&aacute;, <strong>%name%</strong>. Receber&aacute; resposta em breve. C&oacute;pia
 					da mensagem abaixo.
 				</mj-text>
 			</mj-column>
