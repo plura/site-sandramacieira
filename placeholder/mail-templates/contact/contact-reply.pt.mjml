@@ -11,7 +11,10 @@
 <mjml>
 <mj-head>
 	<mj-title>Mensagem recebida</mj-title>
-	<mj-preview>Obrigado pelo contacto. Aqui fica uma c&oacute;pia do que enviou.</mj-preview>
+	<!-- "Obrigada", feminine: obrigado/a agrees with the speaker, and this reply is sent as
+	     Sandra. Not the same case as the gender-neutral rule for strings.php, which is about
+	     not misgendering the reader. -->
+	<mj-preview>Obrigada pelo contacto. Aqui fica uma c&oacute;pia do que enviou.</mj-preview>
 	<mj-include path="../_partials/_head.mjml" />
 </mj-head>
 <mj-body>
@@ -24,7 +27,7 @@
 				<mj-include path="_partials/_kicker.mjml" />
 				<mj-text mj-class="heading" padding="0">Mensagem recebida</mj-text>
 				<mj-text mj-class="intro-text" padding="16px 0 0">
-					Obrigado, <strong>%name%</strong>. Receber&aacute; resposta em breve. C&oacute;pia
+					Obrigada, <strong>%name%</strong>. Receber&aacute; resposta em breve. C&oacute;pia
 					da mensagem abaixo.
 				</mj-text>
 			</mj-column>
