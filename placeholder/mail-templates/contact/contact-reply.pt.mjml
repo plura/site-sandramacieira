@@ -6,14 +6,16 @@
 	Only the reply is translated. contact.mjml (the notification) goes to Sandra, who reads
 	Portuguese regardless of which version the visitor used.
 
+	Opens with "Obrigada", where the starter opens on the vocative alone. That word agrees with
+	the sender, not the reader, and the starter drops it because it can't know the client's
+	gender — here it's Sandra's own reply, so the feminine is simply correct. Deliberate
+	divergence: don't "fix" it back to the starter's neutral wording.
+
 	Compiles to placeholder/starter/app/templates/contact-reply.pt.html — see the README for the command.
 -->
 <mjml>
 <mj-head>
 	<mj-title>Mensagem recebida</mj-title>
-	<!-- "Obrigada", feminine: obrigado/a agrees with the speaker, and this reply is sent as
-	     Sandra. Not the same case as the gender-neutral rule for strings.php, which is about
-	     not misgendering the reader. -->
 	<mj-preview>Obrigada pelo contacto. Aqui fica uma c&oacute;pia do que enviou.</mj-preview>
 	<mj-include path="../_partials/_head.mjml" />
 </mj-head>
