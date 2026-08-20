@@ -54,3 +54,35 @@ All run from `placeholder/`:
 Uncommitted local files, both gitignored: `.vscode/sftp.json` (from
 `.vscode/sftp.json.example`) and `placeholder/starter/app/config.php` (from
 `config.example.php` — SMTP and the newsletter provider).
+
+## Deployment
+
+cPanel Git™ Version Control, triggered from GitHub Actions — the starter's
+`.cpanel.yml.example` pair, filled in. How the pattern works and where it bites
+is [documented in the starter](https://github.com/plura/site-placeholder-starter/blob/main/docs/deploying.md);
+what's specific to this project:
+
+- **Auto-deploys on merge to `main`.** Merging is the decision to ship. There is
+  also a manual "Run workflow" button on the Actions tab.
+- [`.cpanel.yml`](.cpanel.yml) copies `placeholder/`'s deployable contents into
+  `/home/sandram2/public_html/`. It is an include-list, **never a mirror** — so
+  `placeholder/starter/app/config.php` survives every deploy, and equally,
+  **removing a file from the repo never removes it from the webroot.**
+- SFTP is still configured, for exactly one job: uploading that `config.php`,
+  which is gitignored and so can never ride along on a deploy.
+
+### Setup — not done yet
+
+The two files are committed but the server side isn't wired up. Until it is,
+**a push to `main` will start a workflow run that fails.** Nothing deploys and
+nothing breaks; it's just a red X.
+
+1. Confirm cPanel offers **Git™ Version Control** under Files. If it doesn't,
+   delete both files and stay on SFTP.
+2. Clone `https://github.com/plura/site-sandramacieira.git` to
+   `~/repositories/site-sandramacieira` — **outside `public_html`**, over
+   HTTPS, never SSH.
+3. cPanel → Security → Manage API Tokens; store it as the repo secret
+   `CPANEL_TOKEN`.
+4. Upload `placeholder/starter/app/config.php` over SFTP if it isn't on the
+   server already.

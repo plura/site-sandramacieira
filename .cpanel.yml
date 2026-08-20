@@ -1,0 +1,30 @@
+---
+# cPanel Git Version Control deploy manifest. From site-placeholder-starter's
+# .cpanel.yml.example — see its docs/deploying.md for the pattern and its two failure modes.
+#
+# Lives at the REPO root, not inside placeholder/: cPanel reads .cpanel.yml only from here.
+#
+# An explicit include-list, never a mirror. Two consequences, both load-bearing:
+#
+#   1. placeholder/starter/app/config.php survives every deploy, because nothing here names it.
+#      It is gitignored, so a git deploy could never carry it anyway — it goes up over SFTP,
+#      once, and stays put.
+#   2. cp -R CANNOT DELETE. Removing a file from the repo does not remove it from the webroot,
+#      ever. That cleanup is manual.
+#
+# intro-logo/ at the repo root is a standalone prototype and is gitignored — deliberately not
+# deployed. The intro animation the site actually loads is tracked, under
+# placeholder/starter/custom/components/intro-logo/, and travels inside starter/ below.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/sandram2/public_html/
+    - /bin/cp -R placeholder/index.html $DEPLOYPATH
+    - /bin/cp -R placeholder/favicon.ico $DEPLOYPATH
+    - /bin/cp -R placeholder/robots.txt $DEPLOYPATH
+    - /bin/cp -R placeholder/sitemap.xml $DEPLOYPATH
+    - /bin/cp -R placeholder/site.webmanifest $DEPLOYPATH
+    - /bin/cp -R placeholder/pt $DEPLOYPATH
+    - /bin/cp -R placeholder/starter $DEPLOYPATH
+    # Deliberately absent: mail-templates/, tools/, package.json — build-time only. Add a line
+    # here whenever a new deployable file lands at placeholder/ root, or it silently never
+    # reaches the server.
