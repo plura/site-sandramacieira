@@ -1,4 +1,4 @@
-import SMIntro from '../components/intro-logo/sm-intro.js';
+import { initIntro } from '../components/intro-logo/sm-intro.js';
 
 const { gsap, Flip } = window;
 gsap.registerPlugin(Flip);
@@ -7,7 +7,7 @@ const smi = document.querySelector('.smi');
 const smiRest = document.querySelector('.smi-rest');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const intro = SMIntro.init('.smi');
+const intro = initIntro('.smi');
 
 /**
  * Resolves once the intro has fully settled into its resting spot — letters revealed, then

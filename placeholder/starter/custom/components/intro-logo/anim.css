@@ -19,7 +19,7 @@
     .smi never actually resizes, ever — it stays permanently at this big/intro size (position:
     absolute, so it takes no space in .page's flow either way). .smi-rest is an empty marker
     sized/positioned at the real resting spot. Once the letter-reveal finishes, anim.js calls the
-    component's own intro.freeze() (stops it reacting to size changes — see its README) and then
+    component's own intro.freeze() (stops it reacting to size changes) and then
     GSAP Flip.fit()s .smi onto .smi-rest's box via a pure transform.
 
     This has to work this way, not by actually shrinking .smi's real CSS size: the ring letters
