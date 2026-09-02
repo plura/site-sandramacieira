@@ -18,8 +18,10 @@ const reveal = document.querySelectorAll('.page > .divider, .page > .newsletter,
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 settled.then(() => {
-    if (reduceMotion) {
-        gsap.set(reveal, { opacity: 1 });
+    // Reduced motion, or no GSAP at all because its CDN is unreachable. Writing the style
+    // directly rather than via gsap.set is what makes the second case work.
+    if (reduceMotion || !gsap) {
+        reveal.forEach((el) => { el.style.opacity = '1'; });
         return;
     }
     gsap.to(reveal, { opacity: 1, duration: 0.6, stagger: 0.08, ease: 'power1.out' });

@@ -52,10 +52,10 @@
 }
 
 /* Space is already reserved for these (see .page's padding-top above) — only visibility is
-   gated, so revealing them never reflows anything. anim.js fades them in once .smi settles. */
-.page > .divider,
-.page > .newsletter,
-.page > .footer {
+   gated, so revealing them never reflows anything. main.js fades them in once .smi settles.
+   Gated on .js (stamped on <html> pre-paint, see the document head) because this is most of the
+   page: with no script to reveal them again, they must never be hidden in the first place. */
+.js .page > :is(.divider, .newsletter, .footer) {
     opacity: 0;
 }
 
