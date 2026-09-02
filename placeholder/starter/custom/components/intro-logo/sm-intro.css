@@ -132,10 +132,9 @@
   transform: none;
 }
 
-/* hidden until the timeline runs, so nothing flashes on load */
-.smi--armed .smi__glyph,
-.smi--armed .smi__mark { opacity: 0; }
-
-/* finished / no-JS / reduced-motion resting state */
-.smi--static .smi__glyph,
-.smi--static .smi__mark { opacity: 1; }
+/* Hidden from first paint. The mark ships in the markup, but the component only reaches it
+   once main.js runs — after three parser-blocking GSAP scripts — so without this it would paint
+   at full opacity and then snap away. .smi--ready lands the moment GSAP owns these elements'
+   opacity inline, so the gate is released rather than fighting the timeline; .js keeps the whole
+   rule off when there is no script to reveal them again. */
+.js .smi:not(.smi--ready) :is(.smi__glyph, .smi__mark) { opacity: 0; }

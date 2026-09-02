@@ -19,6 +19,13 @@
 
     <meta name="theme-color" content="#121013">
 
+    <!-- Pre-paint "JavaScript is on" flag, for CSS that hides something JS will reveal — an
+         entrance animation's starting state being the usual case. Never removed: it asserts only
+         that this script ran, not that main.js did, so anything gated on it supplies its own
+         ready signal. Must stay a plain synchronous script (no defer/type=module), in its own
+         block so it survives the theme script below being removed. -->
+    <script>document.documentElement.classList.add('js');</script>
+
     <!--
         Applies a stored light/dark override (see starter/assets/js/theme.js) before first paint, so
         there's no flash of the wrong theme. Deliberately does nothing when no override is

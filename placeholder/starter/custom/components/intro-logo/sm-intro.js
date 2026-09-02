@@ -215,6 +215,9 @@ export function initIntro(target, options) {
     }
     gsap.set(mark, { opacity: 0 });
 
+    /* GSAP owns these inline from here, so the stylesheet's pre-paint hide can be released. */
+    el.classList.add("smi--ready");
+
     const t = gsap.timeline({ paused: true, onComplete: finish });
 
     t.fromTo(mark,
@@ -245,7 +248,7 @@ export function initIntro(target, options) {
       { rotation: 0, duration: t.duration(), ease: RING_EASE }, 0);
 
     tl = t;
-    if (resolved) { tl.progress(1); el.classList.remove("smi--armed"); }
+    if (resolved) tl.progress(1);
     else if (wantPlay) { wantPlay = false; play(); }
   }
 
@@ -280,7 +283,6 @@ export function initIntro(target, options) {
     }
 
     played = true;
-    el.classList.remove("smi--armed");
     tl.play(0);
     watchdog();
   }
@@ -289,7 +291,6 @@ export function initIntro(target, options) {
     if (!tl) return;
     resolved = false;
     played = false;
-    el.classList.remove("smi--static");
     play();
   }
 
@@ -297,8 +298,7 @@ export function initIntro(target, options) {
   function skipToEnd() {
     resolved = true;
     played = true;
-    el.classList.remove("smi--armed");
-    el.classList.add("smi--static");
+    el.classList.add("smi--ready");
     tl?.progress(1);
     finish();
   }
@@ -340,7 +340,6 @@ export function initIntro(target, options) {
 
     if (!resolved && wasPlayed) {
       played = true;
-      el.classList.remove("smi--armed");
       tl.progress(progress);
       if (wasActive) tl.play();
     }
@@ -427,7 +426,6 @@ export function initIntro(target, options) {
 
   if (hasMP) window.gsap.registerPlugin(window.MotionPathPlugin);
 
-  el.classList.add("smi--armed");
   build();
 
   if (!window.gsap) { skipToEnd(); return api; }

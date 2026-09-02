@@ -23,6 +23,11 @@ move once merged upstream. Only what this project does *differently* is below.
 
 - **`starter/custom/`** — the intro-logo animation, wired up from `main.js`.
   This project's own code; never diff it against the starter.
+- **`.js` on `<html>`** — a pre-paint flag set by its own inline script in the
+  document head, gating CSS that hides something JS will reveal (here, the
+  intro's starting state, and the divider/newsletter/footer reveal). Added to
+  the starter at the same time and in identical wording, so this stops being a
+  divergence at the next port rather than needing a hand-merge.
 - **Language** — site is English at `/`, Portuguese at `/pt/`, with the
   starter's Tier 2 *active* (it ships inactive). Owner language is Portuguese,
   since Sandra reads it whichever page an enquiry came from — the reverse of
