@@ -62,13 +62,17 @@ Uncommitted local files, both gitignored: `.vscode/sftp.json` (from
 
 ## Deployment
 
-The starter's standard, unmodified — [see it there](https://github.com/plura/site-placeholder-starter/blob/main/docs/deploying.md),
-values are in [`.cpanel.yml`](.cpanel.yml). Two things that do deviate:
+The starter's standard — [see it there](https://github.com/plura/site-placeholder-starter/blob/main/docs/deploying.md).
+A push to `main` deploys; values are in [`.cpanel.yml`](.cpanel.yml) and
+[the workflow](.github/workflows/deploy.yml). What to know here:
 
-- **The server side isn't wired up yet.** `.cpanel.yml` and the workflow are
-  committed, but the cPanel clone and the `CPANEL_TOKEN` secret aren't done, so
-  a push to `main` starts a run that fails. Nothing deploys; it's a red X.
-  Setup steps are in the starter doc.
+- **Use SFTP only for `starter/app/config.php`.** Uploading anything else
+  overwrites what the deploy put there, with your working copy.
+- **A green run is not proof.** Check `Last-Modified` on a live file, e.g.
+  `curl -I https://sandramacieira.com/robots.txt`; it should match the deploy
+  time. The VS Code SFTP extension keeps local file dates, so an older date
+  means an upload has replaced the deployed file. The server's own log is in
+  `~/.cpanel/logs/`.
 - **`intro-logo/` at the repo root is deliberately not deployed** — it's a
   gitignored standalone prototype. The animation the site loads is tracked at
   `placeholder/starter/custom/components/intro-logo/` and ships inside
