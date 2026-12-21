@@ -59,8 +59,21 @@ async function exists(path) {
  * @returns {Record<string, string>}
  */
 function withDerivedTokens(values) {
-	if (!values.CLIENT_PHONE) return values;
-	return { ...values, CLIENT_PHONE_RAW: values.CLIENT_PHONE.replace(/[^\d+]/g, '') };
+	const out = { ...values };
+
+	if (values.CLIENT_PHONE) {
+		out.CLIENT_PHONE_RAW = values.CLIENT_PHONE.replace(/[^\d+]/g, '');
+		out.CLIENT_PHONE_DISPLAY = values.CLIENT_PHONE.split(' ').join('&zwnj; ');
+	}
+
+	if (values.CLIENT_EMAIL) {
+		// The two points Gmail keys off: the @ and the final dot.
+		out.CLIENT_EMAIL_DISPLAY = values.CLIENT_EMAIL
+			.replace('@', '&zwnj;@')
+			.replace(/\.([^.]*)$/, '&zwnj;.$1');
+	}
+
+	return out;
 }
 
 /**
@@ -117,8 +130,13 @@ async function build() {
 			// stops argv from being escaped, but every argument below is either a fixed literal
 			// or a path this script generated itself (mkdtemp/path.join) — never user input —
 			// so there's nothing here for that warning to actually protect against.
+			// MJML is pinned exactly, and has to stay that way. The compiled HTML under
+			// starter/app/templates/ is committed, so an unpinned `npx mjml` rewrites all three
+			// files the next time anyone builds and buries the real change in the diff. 5.x
+			// removed --config.minify outright, and even within 4.x whether minification runs at
+			// all depends on cssnano being resolvable. Bump deliberately, rebuild, review.
 			const result = spawnSync('npx', [
-				'--yes', 'mjml', srcPath,
+				'--yes', 'mjml@4.15.3', srcPath,
 				'-o', join(OUT, out),
 				'--config.allowIncludes', 'true',
 				'--config.includePath', tmp,
